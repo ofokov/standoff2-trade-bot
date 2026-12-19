@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "player_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message LeaderboardEntry {
+  int32 rank = 1;
+  double score = 2;
+}
+
+message PlayerLeaderboardEntry {
+  .com.axlebolt.bolt.LeaderboardEntry entry = 1;
+  .com.axlebolt.bolt.Player player = 2;
+}
+
+message GetCurrentPlayerRankRequest {
+  string leaderboardCode = 1;
+}
+
+message GetCurrentPlayerRankResponse {
+  .com.axlebolt.bolt.LeaderboardEntry entry = 1;
+}
+
+message GetPlayersLeaderboardRequest {
+  string leaderboardCode = 1;
+  .com.axlebolt.bolt.Offset offset = 2;
+}
+
+message GetPlayersLeaderboardResponse {
+  repeated .com.axlebolt.bolt.PlayerLeaderboardEntry entries = 1;
+  int32 totalCount = 2;
+}

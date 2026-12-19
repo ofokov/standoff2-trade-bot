@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "player_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message Group {
+  string id = 1;
+  string name = 2;
+  string avatarId = 3;
+  repeated .com.axlebolt.bolt.Player players = 4;
+}
+
+message CreateGroupRequest {
+  repeated string friendIds = 1;
+}
+
+message CreateGroupResponse {
+  .com.axlebolt.bolt.Group group = 1;
+}
+
+message JoinGroupRequest {
+  string groupId = 1;
+}
+
+message JoinGroupResponse {
+  .com.axlebolt.bolt.Group group = 1;
+}
+
+message LeaveGroupRequest {
+  string groupId = 1;
+}
+
+message LeaveGroupResponse {
+}

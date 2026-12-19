@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package standoff.rpc.support;
+
+option java_package = "com.axlebolt.rpc.protobuf";
+option csharp_namespace = "Axlebolt.RpcSupport.Protobuf";
+
+message HelloRequest {
+  bytes n = 1 [deprecated = true];
+  bytes e = 2 [deprecated = true];
+  bytes iv = 3 [deprecated = true];
+  optional string sdkVersion = 4;
+}
+
+message HelloResponse {
+  bytes key = 1 [deprecated = true];
+  string uniqueValue = 2;
+}
+
+message HelloRequestV2 {
+  optional string sdkVersion = 1;
+}
+
+message HelloResponseV2 {
+  string uniqueValue = 1;
+}

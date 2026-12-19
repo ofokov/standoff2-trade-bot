@@ -1,0 +1,128 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum FileAccessMode {
+  PRIVATE_ACCESS_MODE = 0;
+  BY_TOKEN_ACCESS_MODE = 1;
+  PUBLIC_ACCESS_MODE = 2;
+}
+
+message Storage {
+  string filename = 1;
+  bytes file = 2;
+  string gpid = 3;
+  string token = 4;
+  .com.axlebolt.bolt.FileAccessMode accessMode = 5;
+}
+
+message ReadFile3Request {
+  string filename = 1;
+}
+
+message ReadFile3Response {
+  .com.axlebolt.bolt.Storage file = 1;
+}
+
+message ReadFileRequest {
+  string filename = 1;
+}
+
+message ReadFileResponse {
+  bytes file = 1;
+}
+
+message WriteFileRequest {
+  string filename = 1;
+  bytes file = 2;
+  string type = 3;
+}
+
+message WriteFileResponse {
+  string filename = 1;
+  string gpid = 2;
+  string token = 3;
+  .com.axlebolt.bolt.FileAccessMode accessMode = 4;
+}
+
+message DeleteFileRequest {
+  string filename = 1;
+}
+
+message DeleteFileResponse {
+}
+
+message ReadAllFilesRequest {
+}
+
+message ReadAllFilesResponse {
+  repeated .com.axlebolt.bolt.Storage files = 1;
+}
+
+message ReadFilesRequest {
+  repeated string filenames = 1;
+}
+
+message ReadFilesResponse {
+  repeated .com.axlebolt.bolt.Storage files = 1;
+}
+
+message GetFilenamesRequest {
+}
+
+message GetFilenamesResponse {
+  repeated string filenames = 1;
+}
+
+message ShareFileRequest {
+  string filename = 1;
+}
+
+message ShareFileResponse {
+  string token = 1;
+}
+
+message UnshareFileRequest {
+  string filename = 1;
+}
+
+message UnshareFileResponse {
+}
+
+message GetSharedFileRequest {
+  string token = 1;
+}
+
+message GetSharedFileResponse {
+  .com.axlebolt.bolt.Storage file = 1;
+}
+
+message ChangeFileAccessModeRequest {
+  string filename = 1;
+  .com.axlebolt.bolt.FileAccessMode accessMode = 2;
+}
+
+message ChangeFileAccessModeResponse {
+  optional string token = 1;
+}
+
+message ReadPublicFileRequest {
+  string gpid = 1;
+  string filename = 2;
+}
+
+message ReadPublicFileResponse {
+  .com.axlebolt.bolt.Storage file = 1;
+}
+
+message ReadPlayerPublicFilesRequest {
+  string gpid = 1;
+  repeated string filenames = 2;
+}
+
+message ReadPlayerPublicFilesResponse {
+  repeated .com.axlebolt.bolt.Storage files = 1;
+}

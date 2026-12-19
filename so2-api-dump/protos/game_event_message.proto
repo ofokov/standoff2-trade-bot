@@ -1,0 +1,224 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "inventory_message.proto";
+import "challenges_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum ProgressGameEventType {
+  Unspecified = 0;
+  GamePassBought = 1;
+  EventPointsBought = 2;
+  GamePassAndEventPointsBought = 3;
+  ReferralPointsReceived = 4;
+}
+
+message GamePass {
+  string id = 1;
+  string code = 2;
+  int32 keyItemDefinitionId = 3;
+  repeated .com.axlebolt.bolt.GamePassLevel levels = 4;
+  int32 currentLevel = 5;
+  repeated int32 levelsToClaimReward = 6;
+}
+
+message GamePassDefinition {
+  string id = 1;
+  string code = 2;
+  int32 keyItemDefinitionId = 3;
+  repeated .com.axlebolt.bolt.GamePassLevel levels = 4;
+}
+
+message GamePassLevel {
+  int32 level = 1;
+  int32 minPoints = 2;
+  .com.axlebolt.bolt.RewardInfo reward = 3;
+  int32 reoccurringPoints = 4;
+}
+
+message GamePassProgress {
+  string id = 1;
+  int32 currentLevel = 2;
+  repeated int32 levelsToClaimReward = 3;
+}
+
+message CurrentGameEvent {
+  string id = 1;
+  string code = 2;
+  int64 dateSince = 3;
+  int64 dateUntil = 4;
+  int32 durationDays = 5;
+  repeated .com.axlebolt.bolt.GamePass gamePasses = 6;
+  int32 points = 7;
+  int32 currentDay = 8;
+  repeated .com.axlebolt.bolt.Property settings = 9;
+  .com.axlebolt.bolt.LocalizedTitle title = 10;
+  string action = 11;
+  bool isProgressShared = 12;
+}
+
+message GameEventDefinition {
+  string id = 1;
+  string code = 2;
+  int64 dateSince = 3;
+  int64 dateUntil = 4;
+  int32 durationDays = 5;
+  repeated .com.axlebolt.bolt.GamePassDefinition gamePasses = 6;
+  repeated .com.axlebolt.bolt.ChallengeDefinition challenges = 7;
+  repeated .com.axlebolt.bolt.Property settings = 8;
+  .com.axlebolt.bolt.LocalizedTitle title = 9;
+  string action = 10;
+  bool isProgressShared = 11;
+}
+
+message GameEventProgress {
+  string id = 1;
+  int32 points = 2;
+  repeated .com.axlebolt.bolt.GamePassProgress gamePassProgresses = 3;
+  repeated .com.axlebolt.bolt.ChallengeProgress challengeProgresses = 4;
+  int32 currentDay = 5;
+}
+
+message GetCachedPlayerGameEventsRequest {
+  string lastUpdated = 1;
+}
+
+message GetCachedPlayerGameEventsResponse {
+  repeated .com.axlebolt.bolt.GameEventDefinition gameEvents = 1;
+  string lastUpdated = 2;
+  int64 msUntilRefresh = 3;
+}
+
+message GetPlayerGameEventsProgressesRequest {
+}
+
+message GetPlayerGameEventsProgressesResponse {
+  repeated .com.axlebolt.bolt.GameEventProgress gameEventsProgresses = 1;
+}
+
+message GetPlayerGameEventProgressRequest {
+  string gameEventId = 1;
+}
+
+message GetPlayerGameEventProgressResponse {
+  .com.axlebolt.bolt.GameEventProgress gameEventsProgress = 1;
+}
+
+message GetCurrentGameEventsRequest {
+}
+
+message GetCurrentGameEventsResponse {
+  repeated .com.axlebolt.bolt.CurrentGameEvent gameEvents = 1;
+}
+
+message GetCurrentGameEventsByServerRequest {
+  string gameVersion = 1;
+}
+
+message GetCurrentGameEventsByServerResponse {
+  repeated .com.axlebolt.bolt.CurrentGameEvent gameEvents = 1;
+}
+
+message GetPlayerCurrentGameEventsRequest {
+}
+
+message GetPlayerCurrentGameEventsResponse {
+  repeated .com.axlebolt.bolt.CurrentGameEvent gameEvents = 1;
+  int64 msUntilRefresh = 2;
+}
+
+message GetAllChallengesByServerRequest {
+  repeated string gameEventIds = 1;
+}
+
+message GetAllChallengesByServerResponse {
+  repeated .com.axlebolt.bolt.CurrentChallenge challenges = 1;
+}
+
+message ProgressGameEventRequest {
+  string gameEventId = 1;
+  int32 points = 2;
+}
+
+message ClaimSpecificLevelRewardRequest {
+  string gameEventId = 1;
+  string passId = 2;
+  int32 level = 3;
+}
+
+message ClaimAllRewardsOfSpecificPasses {
+  string gameEventId = 1;
+  repeated string passId = 2;
+}
+
+message ClaimRewardsResponse {
+  .com.axlebolt.bolt.GivenReward reward = 1;
+}
+
+message ProgressGameEventResponse {
+  int32 points = 1;
+  map<string, int32> levels = 2;
+  .com.axlebolt.bolt.GivenReward reward = 3;
+}
+
+message ProgressGameEventByServerRequest {
+  string gpid = 1;
+  string gameEventId = 2;
+  int32 points = 3;
+}
+
+message ProgressGameEventByServerResponse {
+  int32 points = 1;
+  map<string, int32> levels = 2;
+  .com.axlebolt.bolt.GivenReward reward = 3;
+}
+
+message ProgressGameEventsByServerRequest {
+  repeated .com.axlebolt.bolt.ProgressGameEventByServerRequest requests = 1;
+}
+
+message ProgressGameEventsByServerResponse {
+  repeated .com.axlebolt.bolt.ProgressGameEventsByServerResult results = 1;
+}
+
+message ProgressGameEventsByServerResult {
+  string gpid = 1;
+  bool success = 2;
+  .com.axlebolt.bolt.ProgressGameEventByServerResponse result = 3;
+}
+
+message OnGamePassChangedEvent {
+  string eventId = 1;
+  int32 points = 2;
+  map<string, int32> levels = 3;
+  .com.axlebolt.bolt.GivenReward reward = 4;
+  map<string, .com.axlebolt.bolt.ListOfLevelsToClaimReward> levelsToClaimReward = 5;
+}
+
+message OnProgressGameEvent {
+  string eventId = 1;
+  int32 points = 2;
+  map<string, int32> levels = 3;
+  .com.axlebolt.bolt.GivenReward reward = 4;
+  .com.axlebolt.bolt.ProgressGameEventContext context = 5;
+  map<string, .com.axlebolt.bolt.ListOfLevelsToClaimReward> levelsToClaimReward = 6;
+}
+
+message OnProgressSharedGameEvent {
+  string eventId = 1;
+  int32 points = 2;
+}
+
+message OnSharedGameEventLevelAchieved {
+  string eventId = 1;
+  int32 points = 2;
+  map<string, int32> levels = 3;
+  map<string, .com.axlebolt.bolt.ListOfLevelsToClaimReward> levelsToClaimReward = 4;
+}
+
+message ProgressGameEventContext {
+  .com.axlebolt.bolt.ProgressGameEventType type = 1;
+}

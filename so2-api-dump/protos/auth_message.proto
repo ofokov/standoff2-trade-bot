@@ -1,0 +1,485 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "player_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message Handshake {
+  string ticket = 1;
+}
+
+message HandshakeResponse {
+  optional string country = 1;
+  repeated .com.axlebolt.bolt.BoltSetting boltSettings = 2;
+  int64 timestamp = 3;
+  optional string city = 4;
+}
+
+message LogoutRequest {
+}
+
+message LogoutResponse {
+}
+
+message LinkedAuth {
+  .com.axlebolt.bolt.AuthType authType = 1;
+  bool primary = 2;
+}
+
+message GetLinkedAuthRequest {
+}
+
+message GetLinkedAuthResponse {
+  repeated .com.axlebolt.bolt.LinkedAuth authTypes = 1;
+}
+
+message AuthTest {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string token = 4;
+  string locale = 5;
+  .com.axlebolt.bolt.Store store = 6;
+}
+
+message AuthGoogle {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string authCode = 4;
+  string locale = 5;
+  .com.axlebolt.bolt.Store store = 6;
+}
+
+message AuthGoogleIdToken {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string idToken = 4;
+  string locale = 5;
+  .com.axlebolt.bolt.Store store = 6;
+}
+
+message AuthVk {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string authCode = 4;
+  string locale = 5;
+  .com.axlebolt.bolt.Store store = 6;
+  .com.axlebolt.bolt.AuthVkId authVkId = 7;
+}
+
+message AuthVkId {
+  string authorizationCode = 1;
+  string vkDeviceId = 2;
+  string codeVerifier = 3;
+}
+
+message AuthFacebook {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string token = 4;
+  string locale = 5;
+  .com.axlebolt.bolt.Store store = 6;
+}
+
+message AuthGameCenter {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string gpid = 4;
+  string bundleId = 5;
+  string publicKeyUrl = 6;
+  bytes signature = 7;
+  bytes salt = 8;
+  int64 timestamp = 9;
+  string defaultName = 10;
+  string locale = 11;
+  .com.axlebolt.bolt.Store store = 12;
+}
+
+message AuthAppleId {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string identityToken = 4;
+  string defaultName = 5;
+  string locale = 6;
+  .com.axlebolt.bolt.Store store = 7;
+}
+
+message AuthHuawei {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string idToken = 4;
+  string locale = 5;
+  .com.axlebolt.bolt.Store store = 6;
+}
+
+message AuthBoltId {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string token = 4;
+  string locale = 5;
+  .com.axlebolt.bolt.Store store = 6;
+}
+
+message AuthTwitch {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string authCode = 4;
+  string locale = 5;
+  .com.axlebolt.bolt.Store store = 6;
+}
+
+message AuthOct {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string userId = 4;
+  string token = 5;
+  string locale = 7;
+  .com.axlebolt.bolt.Store store = 8;
+}
+
+message AuthYandex {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string accessToken = 4;
+  string authorizationCode = 5;
+  string codeVerifier = 6;
+  string locale = 7;
+  .com.axlebolt.bolt.Store store = 8;
+}
+
+message DeviceInfo {
+  string deviceId = 1;
+  string deviceModel = 2;
+  string adsId = 3;
+  optional string vndrId = 4;
+}
+
+message AppVerification {
+  bool isRooted = 1;
+  string apkHash = 2;
+  repeated string jsonForbiddenApps = 3;
+  string path = 4;
+  string contentHash = 5;
+  map<string, string> appSnapshot = 6;
+  bytes n = 7;
+  bytes e = 8;
+  .com.axlebolt.bolt.EnvironmentInfo environment = 9;
+  string token = 10;
+}
+
+message TestAuthRequest {
+  .com.axlebolt.bolt.AuthTest authTest = 1;
+  .com.axlebolt.bolt.AppVerification verification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message TestAuthResponse {
+  oneof tickets {
+    string ticket = 1;
+    bytes ticketBinary = 2;
+  }
+  string playerTicket = 3;
+}
+
+message GoogleAuthRequest {
+  .com.axlebolt.bolt.AuthGoogle authGoogle = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message GoogleAuthResponse {
+  oneof tickets {
+    string ticket = 1;
+    bytes ticketBinary = 2;
+  }
+  string playerTicket = 3;
+}
+
+message GoogleLinkAuthRequest {
+  .com.axlebolt.bolt.AuthGoogle authGoogle = 1;
+}
+
+message GoogleLinkAuthResponse {
+  bool guestLinking = 1;
+}
+
+message GoogleUnLinkAuthRequest {
+}
+
+message GoogleUnLinkAuthResponse {
+}
+
+message GoogleAuthIdTokenRequest {
+  .com.axlebolt.bolt.AuthGoogleIdToken authGoogle = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message GoogleAuthIdTokenResponse {
+  .com.axlebolt.bolt.Tickets tickets = 1;
+}
+
+message GoogleLinkAuthIdTokenRequest {
+  .com.axlebolt.bolt.AuthGoogleIdToken authGoogle = 1;
+}
+
+message GoogleLinkAuthIdTokenResponse {
+  bool guestLinking = 1;
+}
+
+message VkAuthRequest {
+  .com.axlebolt.bolt.AuthVk authVk = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message VkAuthResponse {
+  oneof tickets {
+    string ticket = 1;
+    bytes ticketBinary = 2;
+  }
+  string playerTicket = 3;
+}
+
+message VkLinkAuthRequest {
+  .com.axlebolt.bolt.AuthVk authVk = 1;
+}
+
+message VkLinkAuthResponse {
+  bool guestLinking = 1;
+}
+
+message VkUnLinkAuthRequest {
+}
+
+message VkUnLinkAuthResponse {
+}
+
+message FacebookAuthRequest {
+  .com.axlebolt.bolt.AuthFacebook authFacebook = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message FacebookAuthResponse {
+  oneof tickets {
+    string ticket = 1;
+    bytes ticketBinary = 2;
+  }
+  string playerTicket = 3;
+}
+
+message FacebookLinkAuthRequest {
+  .com.axlebolt.bolt.AuthFacebook authFacebook = 1;
+}
+
+message FacebookLinkAuthResponse {
+  bool guestLinking = 1;
+}
+
+message FacebookUnLinkAuthRequest {
+}
+
+message FacebookUnLinkAuthResponse {
+}
+
+message GameCenterAuthRequest {
+  .com.axlebolt.bolt.AuthGameCenter authGameCenter = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message GameCenterAuthResponse {
+  oneof tickets {
+    string ticket = 1;
+    bytes ticketBinary = 2;
+  }
+  string playerTicket = 3;
+}
+
+message GameCenterLinkAuthRequest {
+  .com.axlebolt.bolt.AuthGameCenter authGameCenter = 1;
+}
+
+message GameCenterLinkAuthResponse {
+  bool guestLinking = 1;
+}
+
+message GameCenterUnLinkAuthRequest {
+}
+
+message GameCenterUnLinkAuthResponse {
+}
+
+message AppleIdAuthRequest {
+  .com.axlebolt.bolt.AuthAppleId authAppleId = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message AppleIdAuthResponse {
+  oneof tickets {
+    string ticket = 1;
+    bytes ticketBinary = 2;
+  }
+  string playerTicket = 3;
+}
+
+message AppleIdLinkAuthRequest {
+  .com.axlebolt.bolt.AuthAppleId authAppleId = 1;
+}
+
+message AppleIdLinkAuthResponse {
+  bool guestLinking = 1;
+}
+
+message AppleIdUnLinkAuthRequest {
+}
+
+message AppleIdUnLinkAuthResponse {
+}
+
+message HuaweiAuthRequest {
+  .com.axlebolt.bolt.AuthHuawei authHuawei = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message HuaweiAuthResponse {
+  oneof tickets {
+    string ticket = 1;
+    bytes ticketBinary = 2;
+  }
+  string playerTicket = 3;
+}
+
+message HuaweiLinkAuthRequest {
+  .com.axlebolt.bolt.AuthHuawei authHuawei = 1;
+}
+
+message HuaweiLinkAuthResponse {
+  bool guestLinking = 1;
+}
+
+message HuaweiUnLinkAuthRequest {
+}
+
+message HuaweiUnLinkAuthResponse {
+}
+
+message BoltIdAuthRequest {
+  .com.axlebolt.bolt.AuthBoltId authBoltId = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message BoltIdAuthResponse {
+  oneof tickets {
+    string ticket = 1;
+    bytes ticketBinary = 2;
+  }
+  string playerTicket = 3;
+}
+
+message BoltIdLinkAuthRequest {
+  .com.axlebolt.bolt.AuthBoltId authBoltId = 1;
+}
+
+message BoltIdLinkAuthResponse {
+  bool guestLinking = 1;
+}
+
+message BoltIdUnLinkAuthRequest {
+}
+
+message BoltIdUnLinkAuthResponse {
+}
+
+message TwitchLinkAuthRequest {
+  .com.axlebolt.bolt.AuthTwitch authTwitch = 1;
+}
+
+message TwitchLinkAuthResponse {
+}
+
+message TwitchUnLinkAuthRequest {
+}
+
+message TwitchUnLinkAuthResponse {
+}
+
+message OctAuthRequest {
+  .com.axlebolt.bolt.AuthOct authOct = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message OctAuthResponse {
+  .com.axlebolt.bolt.Tickets tickets = 1;
+}
+
+message Tickets {
+  string ticket = 1;
+  string playerTicket = 3;
+}
+
+message YandexAuthRequest {
+  .com.axlebolt.bolt.AuthYandex authYandex = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message YandexAuthResponse {
+  .com.axlebolt.bolt.Tickets tickets = 1;
+}
+
+message YandexLinkAuthRequest {
+  .com.axlebolt.bolt.AuthYandex authYandex = 1;
+}
+
+message YandexLinkAuthResponse {
+  bool guestLinking = 1;
+}
+
+message YandexUnLinkAuthRequest {
+}
+
+message YandexUnLinkAuthResponse {
+}
+
+message AuthGuest {
+  string gameId = 1;
+  string gameVersion = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  string locale = 5;
+  .com.axlebolt.bolt.Store store = 6;
+  string token = 7;
+}
+
+message GuestAuthRequest {
+  .com.axlebolt.bolt.AuthGuest authGuest = 1;
+  .com.axlebolt.bolt.AppVerification appVerification = 2;
+  .com.axlebolt.bolt.DeviceInfo deviceInfo = 3;
+}
+
+message GuestAuthResponse {
+  oneof tickets {
+    string ticket = 1;
+    bytes ticketBinary = 2;
+  }
+  string playerTicket = 3;
+}

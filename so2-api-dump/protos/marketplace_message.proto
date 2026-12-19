@@ -1,0 +1,359 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "player_message.proto";
+import "inventory_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum MarketRequestType {
+  MP_NONE_TYPE = 0;
+  SALE_REQUEST = 1;
+  PURCHASE_REQUEST = 2;
+}
+
+enum ProcessingState {
+  CREATING = 0;
+  CANCELLING = 1;
+  EXPIRING = 2;
+}
+
+enum ClosingReason {
+  NONE_REASON = 0;
+  SUCCESS_TRANSACTION = 1;
+  NOT_ENOUGH_FUNDS = 2;
+  CANCELLED = 3;
+  SALE_REQUEST_NOT_FOUND = 4;
+  EXPIRED = 5;
+  INVENTORY_SIZE_EXCEEDED = 6;
+}
+
+enum PriceHistoryRange {
+  RANGE_UNSPECIFIED = 0;
+  DAY = 1;
+  WEEK = 2;
+  MONTH = 3;
+  THREE_MONTHS = 4;
+  SIX_MONTHS = 5;
+  YEAR = 6;
+  THREE_YEARS = 7;
+  ALL_TIME = 8;
+  HOUR = 9;
+}
+
+enum PriceHistoryGranularity {
+  GRANULARITY_UNSPECIFIED = 0;
+  M5 = 1;
+  H1 = 2;
+  D1 = 3;
+  W1 = 4;
+  MONTH1 = 5;
+}
+
+message OpenRequest {
+  string id = 1;
+  .com.axlebolt.bolt.Player creator = 2;
+  int32 itemDefinitionId = 3;
+  float price = 4;
+  int64 createDate = 5;
+  .com.axlebolt.bolt.MarketRequestType type = 6;
+  int32 quantity = 7;
+  map<string, .com.axlebolt.bolt.ItemModificationValue> modifications = 8;
+  bool isCreator = 9;
+}
+
+message ClosedRequest {
+  string id = 1;
+  string originId = 2;
+  .com.axlebolt.bolt.Player creator = 3;
+  int32 itemDefinitionId = 4;
+  float price = 5;
+  int64 createDate = 6;
+  int64 closeDate = 7;
+  .com.axlebolt.bolt.MarketRequestType type = 8;
+  .com.axlebolt.bolt.Player partner = 9;
+  string partnerRequestId = 10;
+  .com.axlebolt.bolt.ClosingReason reason = 11;
+  int32 quantity = 12;
+  map<string, .com.axlebolt.bolt.ItemModificationValue> modifications = 13;
+}
+
+message ProcessingRequest {
+  string id = 1;
+  int32 itemDefinitionId = 2;
+  float price = 3;
+  int64 createDate = 4;
+  .com.axlebolt.bolt.MarketRequestType type = 5;
+  string saleRequestId = 6;
+  .com.axlebolt.bolt.ProcessingState state = 7;
+  int32 quantity = 8;
+  map<string, .com.axlebolt.bolt.ItemModificationValue> modifications = 9;
+}
+
+message Trade {
+  int32 id = 1;
+  int32 salesCount = 2;
+  int32 purchasesCount = 3;
+  float salesPrice = 4;
+  float purchasesPrice = 5;
+}
+
+message MarketplaceSettings {
+  float commissionPercent = 1;
+  float minCommission = 2;
+  int32 currencyId = 3;
+  bool enabled = 4;
+  .com.axlebolt.bolt.Banned banned = 6;
+}
+
+message GetPlayerProcessingRequestRequest {
+}
+
+message GetPlayerProcessingRequestResponse {
+  repeated .com.axlebolt.bolt.ProcessingRequest processingRequests = 1;
+}
+
+message GetPlayerOpenRequestsRequest {
+}
+
+message GetPlayerOpenRequestsResponse {
+  repeated .com.axlebolt.bolt.OpenRequest openRequests = 1;
+}
+
+message GetPlayerClosedRequestsRequest {
+  .com.axlebolt.bolt.MarketRequestType type = 1;
+  .com.axlebolt.bolt.ClosingReason reason = 2;
+  int32 page = 3;
+  int32 size = 4;
+}
+
+message GetPlayerClosedRequestsResponse {
+  repeated .com.axlebolt.bolt.ClosedRequest closedRequests = 1;
+}
+
+message GetPlayerClosedRequestsCountRequest {
+  .com.axlebolt.bolt.MarketRequestType type = 1;
+  .com.axlebolt.bolt.ClosingReason reason = 2;
+}
+
+message GetPlayerClosedRequestsCountResponse {
+  int32 count = 1;
+}
+
+message CreateSaleRequestRequest {
+  int32 itemId = 1;
+  float price = 2;
+}
+
+message CreateSaleRequestResponse {
+  string saleRequestId = 1;
+}
+
+message CreateSaleRequest {
+  int32 itemId = 1;
+  float price = 2;
+  int32 itemDefinitionId = 3;
+}
+
+message CreateSaleResponse {
+  string requestId = 1;
+}
+
+message CreateMultipleSalesRequest {
+  repeated .com.axlebolt.bolt.InventoryStackAmount stacks = 1;
+  float price = 2;
+  int32 itemDefinitionId = 3;
+}
+
+message InventoryStackAmount {
+  int32 inventoryItemStackId = 1;
+  int32 value = 2;
+}
+
+message CreateMultipleSalesResponse {
+  repeated string requestIds = 1;
+}
+
+message CreatePurchaseRequestBySaleRequest {
+  string saleId = 1;
+}
+
+message CreatePurchaseRequestBySaleResponse {
+  string purchaseRequestId = 1;
+}
+
+message CreatePurchaseRequestRequest {
+  int32 itemDefinitionId = 1;
+  float price = 2;
+  int32 quantity = 3;
+}
+
+message CreatePurchaseRequestResponse {
+  string purchaseRequestId = 1;
+}
+
+message GetTradeOpenSaleRequestsRequest {
+  int32 id = 1;
+  int32 page = 2;
+  int32 size = 3;
+  .com.axlebolt.bolt.TradeFilters tradeFilters = 4;
+}
+
+message TradeFilters {
+  map<string, .com.axlebolt.bolt.OperationValuePair> filters = 1;
+}
+
+message OperationValuePair {
+  enum Operation {
+    DEFAULT = 0;
+    EXIST = 1;
+    EQUALS = 2;
+  }
+  .com.axlebolt.bolt.OperationValuePair.Operation operation = 2;
+  oneof value {
+    int32 intValue = 3;
+    bool boolValue = 4;
+  }
+}
+
+message GetTradeOpenSaleRequestsResponse {
+  repeated .com.axlebolt.bolt.OpenRequest openRequests = 1;
+}
+
+message GetTradeOpenPurchaseRequestsRequest {
+  int32 id = 1;
+  int32 page = 2;
+  int32 size = 3;
+}
+
+message GetTradeOpenPurchaseRequestsResponse {
+  repeated .com.axlebolt.bolt.OpenRequest openRequests = 1;
+}
+
+message GetTradesRequest {
+  repeated int32 itemDefinitionIds = 1;
+}
+
+message GetTradesResponse {
+  repeated .com.axlebolt.bolt.Trade trades = 1;
+}
+
+message GetTradeRequest {
+  int32 id = 1;
+}
+
+message GetTradeResponse {
+  .com.axlebolt.bolt.Trade trade = 1;
+}
+
+message CancelRequestRequest {
+  string requestId = 1;
+}
+
+message CancelRequestResponse {
+}
+
+message GetMarketplaceSettingsRequest {
+}
+
+message GetMarketplaceSettingsResponse {
+  .com.axlebolt.bolt.MarketplaceSettings marketplaceSettings = 1;
+}
+
+message PriceHistoryBucket {
+  int64 t = 1;
+  int64 count = 2;
+  int64 min = 3;
+  int64 max = 4;
+  int64 median = 5;
+  int64 turnover = 6;
+  bool partial = 7;
+}
+
+message GetPriceHistoryRequest {
+  int32 itemDefinitionId = 1;
+  .com.axlebolt.bolt.PriceHistoryRange range = 2;
+  .com.axlebolt.bolt.PriceHistoryGranularity granularity = 3;
+}
+
+message GetPriceHistoryResponse {
+  int32 itemDefinitionId = 1;
+  .com.axlebolt.bolt.PriceHistoryGranularity granularity = 2;
+  int32 scale = 3;
+  repeated .com.axlebolt.bolt.PriceHistoryBucket buckets = 4;
+}
+
+message OnPlayerRequestOpenedEvent {
+  .com.axlebolt.bolt.OpenRequest request = 1;
+}
+
+message OnPlayerRequestClosedEvent {
+  .com.axlebolt.bolt.ClosedRequest request = 1;
+  .com.axlebolt.bolt.PlayerInventoryItem item = 2;
+}
+
+message OnTradeRequestOpenedEvent {
+  .com.axlebolt.bolt.OpenRequest request = 1;
+}
+
+message OnTradeRequestClosedEvent {
+  .com.axlebolt.bolt.ClosedRequest request = 1;
+}
+
+message OnTradeUpdatedEvent {
+  .com.axlebolt.bolt.Trade trade = 1;
+}
+
+message GetClosedRequestsArgs {
+  .com.axlebolt.bolt.MarketRequestType type = 1;
+  .com.axlebolt.bolt.ClosingReason reason = 2;
+  int32 page = 3;
+  int32 size = 4;
+}
+
+message GetClosedRequestsCountArgs {
+  .com.axlebolt.bolt.MarketRequestType type = 1;
+  .com.axlebolt.bolt.ClosingReason reason = 2;
+}
+
+message CreateSaleRequestArgs {
+  int32 itemId = 1;
+  float price = 2;
+  int32 itemDefinitionId = 3;
+}
+
+message CreatePurchaseRequestArgs {
+  int32 itemDefinitionId = 1;
+  float price = 2;
+  int32 quantity = 3;
+}
+
+message CreatePurchaseBySaleArgs {
+  string saleId = 1;
+}
+
+message GetTradeOpenSaleRequestsArgs {
+  int32 id = 1;
+  int32 page = 2;
+  int32 size = 3;
+}
+
+message GetTradeOpenPurchaseRequestsArgs {
+  int32 id = 1;
+  int32 page = 2;
+  int32 size = 3;
+}
+
+message CancelRequestArgs {
+  string id = 1;
+}
+
+message GetTradeArgs {
+  int32 id = 1;
+}
+
+message GetTradesArgs {
+  repeated int32 itemDefinitionIds = 1;
+}

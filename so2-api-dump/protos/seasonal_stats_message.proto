@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt.stats;
+
+import "player_stats_message.proto";
+import "clan_stats_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message GetStatsForSeasonRequest {
+  string seasonId = 1;
+}
+
+message GetStatsForSeasonResponse {
+  repeated .com.axlebolt.bolt.stats.PlayerStat stat = 1;
+}
+
+message GetPlayerStatsForSeasonRequest {
+  string seasonId = 1;
+  string gpid = 2;
+}
+
+message GetPlayerStatsForSeasonResponse {
+  repeated .com.axlebolt.bolt.stats.PlayerStat stat = 1;
+}
+
+message GetCurrentClanStatsForSeasonRequest {
+  string seasonId = 1;
+}
+
+message GetCurrentClanStatsForSeasonResponse {
+  .com.axlebolt.bolt.stats.ClanStats clanStats = 1;
+  repeated .com.axlebolt.bolt.stats.ClanMemberStats clanMemberStats = 2;
+}
+
+message GetClanStatsForSeasonRequest {
+  string seasonId = 1;
+  string clanId = 2;
+}
+
+message GetClanStatsForSeasonResponse {
+  .com.axlebolt.bolt.stats.ClanStats clanStats = 1;
+  repeated .com.axlebolt.bolt.stats.ClanMemberStats clanMemberStats = 2;
+}

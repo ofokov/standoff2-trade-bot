@@ -1,0 +1,2004 @@
+[
+  {
+    "class_name": "IAchievementsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x0200088B",
+    "method_name": "OnAchievementsUpdatedEvent",
+    "method_token": "0x06005F5D",
+    "old_method_id": 0,
+    "source_line": 144489,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnAchievementsUpdatedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnAchievementsUpdatedEvent"
+      }
+    ],
+    "listener": "IAchievementsRemoteEventListener",
+    "event_code": 1357671550,
+    "payload_type": "OnAchievementsUpdatedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnAchievementsUpdatedEvent"
+  },
+  {
+    "class_name": "IAdsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x0200088C",
+    "method_name": "OnAdReward",
+    "method_token": "0x06005F5E",
+    "old_method_id": 0,
+    "source_line": 144500,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnAdRewardEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnAdRewardEvent"
+      }
+    ],
+    "listener": "IAdsRemoteEventListener",
+    "event_code": 116,
+    "payload_type": "OnAdRewardEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnAdRewardEvent"
+  },
+  {
+    "class_name": "IClanMessagesRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000894",
+    "method_name": "OnIncomingClanChatMessage",
+    "method_token": "0x06005F71",
+    "old_method_id": 0,
+    "source_line": 144609,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnIncomingClanChatMessageEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnIncomingClanChatMessageEvent"
+      }
+    ],
+    "listener": "IClanMessagesRemoteEventListener",
+    "event_code": 58,
+    "payload_type": "OnIncomingClanChatMessageEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnIncomingClanChatMessageEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnPlayerAvatarChangedEvent",
+    "method_token": "0x06005F9D",
+    "old_method_id": 0,
+    "source_line": 144764,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerAvatarChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerAvatarChangedEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 32,
+    "payload_type": "OnPlayerAvatarChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerAvatarChangedEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnKickedMember",
+    "method_token": "0x06005F9E",
+    "old_method_id": 0,
+    "source_line": 144768,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnKickedMemberEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnKickedMemberEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 42,
+    "payload_type": "OnKickedMemberEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnKickedMemberEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnInvitedToClanEvent",
+    "method_token": "0x06005F9F",
+    "old_method_id": 0,
+    "source_line": 144772,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnInvitedToClanEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnInvitedToClanEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 44,
+    "payload_type": "OnInvitedToClanEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnInvitedToClanEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnClanMemberDeclinedRequestEvent",
+    "method_token": "0x06005FA0",
+    "old_method_id": 0,
+    "source_line": 144776,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnClanMemberDeclinedRequestEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnClanMemberDeclinedRequestEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 41,
+    "payload_type": "OnClanMemberDeclinedRequestEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnClanMemberDeclinedRequestEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnAssignedLeaderRoleEvent",
+    "method_token": "0x06005FA1",
+    "old_method_id": 0,
+    "source_line": 144780,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnAssignedLeaderRoleEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnAssignedLeaderRoleEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 47,
+    "payload_type": "OnAssignedLeaderRoleEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnAssignedLeaderRoleEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnClanMembersCountIncreased",
+    "method_token": "0x06005FA2",
+    "old_method_id": 0,
+    "source_line": 144784,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnClanMaxMembersCountIncreased",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnClanMaxMembersCountIncreased"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 53,
+    "payload_type": "OnClanMaxMembersCountIncreased",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnClanMaxMembersCountIncreased"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnLeftFromClan",
+    "method_token": "0x06005FA3",
+    "old_method_id": 0,
+    "source_line": 144788,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLeftFromClan",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLeftFromClan"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 46,
+    "payload_type": "OnLeftFromClan",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLeftFromClan"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnJoinedToClan",
+    "method_token": "0x06005FA4",
+    "old_method_id": 0,
+    "source_line": 144792,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnJoinedToClanEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnJoinedToClanEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 39,
+    "payload_type": "OnJoinedToClanEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnJoinedToClanEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnOnlineStatusChangedEvent",
+    "method_token": "0x06005FA5",
+    "old_method_id": 0,
+    "source_line": 144796,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnOnlineStatusChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnOnlineStatusChangedEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 31,
+    "payload_type": "OnOnlineStatusChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnOnlineStatusChangedEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnReadClosedInviteRequestEvent",
+    "method_token": "0x06005FA6",
+    "old_method_id": 0,
+    "source_line": 144800,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnReadClosedInviteRequestEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnReadClosedInviteRequestEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 38,
+    "payload_type": "OnReadClosedInviteRequestEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnReadClosedInviteRequestEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnPlayerAttributesChanged",
+    "method_token": "0x06005FA7",
+    "old_method_id": 0,
+    "source_line": 144804,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerAttributesChanged",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerAttributesChanged"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 36,
+    "payload_type": "OnPlayerAttributesChanged",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerAttributesChanged"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnClanAvatarChangedEvent",
+    "method_token": "0x06005FA8",
+    "old_method_id": 0,
+    "source_line": 144808,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnClanAvatarChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnClanAvatarChangedEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 49,
+    "payload_type": "OnClanAvatarChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnClanAvatarChangedEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnPlayerNameChangedEvent",
+    "method_token": "0x06005FA9",
+    "old_method_id": 0,
+    "source_line": 144812,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerNameChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerNameChangedEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 34,
+    "payload_type": "OnPlayerNameChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerNameChangedEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnJoinRequestDeclinedEvent",
+    "method_token": "0x06005FAA",
+    "old_method_id": 0,
+    "source_line": 144816,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnJoinRequestDeclinedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnJoinRequestDeclinedEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 45,
+    "payload_type": "OnJoinRequestDeclinedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnJoinRequestDeclinedEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnJoinRequestTaken",
+    "method_token": "0x06005FAB",
+    "old_method_id": 0,
+    "source_line": 144820,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnJoinRequestTakenEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnJoinRequestTakenEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 33,
+    "payload_type": "OnJoinRequestTakenEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnJoinRequestTakenEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnClanTypeChanged",
+    "method_token": "0x06005FAC",
+    "old_method_id": 0,
+    "source_line": 144824,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnClanTypeChanged",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnClanTypeChanged"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 48,
+    "payload_type": "OnClanTypeChanged",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnClanTypeChanged"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnInviteRequestCancelledEvent",
+    "method_token": "0x06005FAD",
+    "old_method_id": 0,
+    "source_line": 144828,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnInviteRequestCancelledEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnInviteRequestCancelledEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 51,
+    "payload_type": "OnInviteRequestCancelledEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnInviteRequestCancelledEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnClanTagAndNameChanged",
+    "method_token": "0x06005FAE",
+    "old_method_id": 0,
+    "source_line": 144832,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnClanTagAndNameChanged",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnClanTagAndNameChanged"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 52,
+    "payload_type": "OnClanTagAndNameChanged",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnClanTagAndNameChanged"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnAssignedRoleEvent",
+    "method_token": "0x06005FAF",
+    "old_method_id": 0,
+    "source_line": 144836,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnAssignedRoleEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnAssignedRoleEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 43,
+    "payload_type": "OnAssignedRoleEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnAssignedRoleEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnJoinRequestCancelledEvent",
+    "method_token": "0x06005FB0",
+    "old_method_id": 0,
+    "source_line": 144840,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnJoinRequestCancelledEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnJoinRequestCancelledEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 37,
+    "payload_type": "OnJoinRequestCancelledEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnJoinRequestCancelledEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnInviteRequestDeclinedEvent",
+    "method_token": "0x06005FB1",
+    "old_method_id": 0,
+    "source_line": 144844,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnInviteRequestDeclinedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnInviteRequestDeclinedEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 40,
+    "payload_type": "OnInviteRequestDeclinedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnInviteRequestDeclinedEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnKickedEvent",
+    "method_token": "0x06005FB2",
+    "old_method_id": 0,
+    "source_line": 144848,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnKickedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnKickedEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 50,
+    "payload_type": "OnKickedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnKickedEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnClanDescriptionChangedEvent",
+    "method_token": "0x06005FB3",
+    "old_method_id": 0,
+    "source_line": 144852,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnClanDescriptionChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnClanDescriptionChangedEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 54,
+    "payload_type": "OnClanDescriptionChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnClanDescriptionChangedEvent"
+  },
+  {
+    "class_name": "IClansRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000897",
+    "method_name": "OnMemberJoinedToClan",
+    "method_token": "0x06005FB4",
+    "old_method_id": 0,
+    "source_line": 144856,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnMemberJoinedToClanEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnMemberJoinedToClanEvent"
+      }
+    ],
+    "listener": "IClansRemoteEventListener",
+    "event_code": 35,
+    "payload_type": "OnMemberJoinedToClanEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnMemberJoinedToClanEvent"
+  },
+  {
+    "class_name": "IClanStatsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000898",
+    "method_name": "OnClanStatsUpdated",
+    "method_token": "0x06005FB5",
+    "old_method_id": 0,
+    "source_line": 144867,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnClanStatsUpdatedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnClanStatsUpdatedEvent"
+      }
+    ],
+    "listener": "IClanStatsRemoteEventListener",
+    "event_code": 59,
+    "payload_type": "OnClanStatsUpdatedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnClanStatsUpdatedEvent"
+  },
+  {
+    "class_name": "ICustomRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x0200089D",
+    "method_name": "OnCustomPlayerEvent",
+    "method_token": "0x06005FBB",
+    "old_method_id": 0,
+    "source_line": 144916,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnCustomPlayerEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnCustomPlayerEvent"
+      }
+    ],
+    "listener": "ICustomRemoteEventListener",
+    "event_code": 700,
+    "payload_type": "OnCustomPlayerEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnCustomPlayerEvent"
+  },
+  {
+    "class_name": "IFriendsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A1",
+    "method_name": "OnFriendAddedEvent",
+    "method_token": "0x06005FC3",
+    "old_method_id": 0,
+    "source_line": 144968,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnFriendAddedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnFriendAddedEvent"
+      }
+    ],
+    "listener": "IFriendsRemoteEventListener",
+    "event_code": 15,
+    "payload_type": "OnFriendAddedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnFriendAddedEvent"
+  },
+  {
+    "class_name": "IFriendsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A1",
+    "method_name": "OnFriendNameChangedEvent",
+    "method_token": "0x06005FC4",
+    "old_method_id": 0,
+    "source_line": 144972,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnFriendNameChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnFriendNameChangedEvent"
+      }
+    ],
+    "listener": "IFriendsRemoteEventListener",
+    "event_code": 14,
+    "payload_type": "OnFriendNameChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnFriendNameChangedEvent"
+  },
+  {
+    "class_name": "IFriendsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A1",
+    "method_name": "OnPlayerAttributesChanged",
+    "method_token": "0x06005FC5",
+    "old_method_id": 0,
+    "source_line": 144976,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerAttributesChanged",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerAttributesChanged"
+      }
+    ],
+    "listener": "IFriendsRemoteEventListener",
+    "event_code": 16,
+    "payload_type": "OnPlayerAttributesChanged",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerAttributesChanged"
+  },
+  {
+    "class_name": "IFriendsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A1",
+    "method_name": "OnPlayerStatusChangedEvent",
+    "method_token": "0x06005FC6",
+    "old_method_id": 0,
+    "source_line": 144980,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerStatusChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerStatusChangedEvent"
+      }
+    ],
+    "listener": "IFriendsRemoteEventListener",
+    "event_code": 11,
+    "payload_type": "OnPlayerStatusChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerStatusChangedEvent"
+  },
+  {
+    "class_name": "IFriendsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A1",
+    "method_name": "OnFriendAvatarChangedEvent",
+    "method_token": "0x06005FC7",
+    "old_method_id": 0,
+    "source_line": 144984,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnFriendAvatarChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnFriendAvatarChangedEvent"
+      }
+    ],
+    "listener": "IFriendsRemoteEventListener",
+    "event_code": 12,
+    "payload_type": "OnFriendAvatarChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnFriendAvatarChangedEvent"
+  },
+  {
+    "class_name": "IFriendsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A1",
+    "method_name": "OnRevokeFriendshipRequestEvent",
+    "method_token": "0x06005FC8",
+    "old_method_id": 0,
+    "source_line": 144988,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnRevokeFriendshipRequestEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnRevokeFriendshipRequestEvent"
+      }
+    ],
+    "listener": "IFriendsRemoteEventListener",
+    "event_code": 18,
+    "payload_type": "OnRevokeFriendshipRequestEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnRevokeFriendshipRequestEvent"
+  },
+  {
+    "class_name": "IFriendsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A1",
+    "method_name": "OnNewFriendshipRequestEvent",
+    "method_token": "0x06005FC9",
+    "old_method_id": 0,
+    "source_line": 144992,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnNewFriendshipRequestEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnNewFriendshipRequestEvent"
+      }
+    ],
+    "listener": "IFriendsRemoteEventListener",
+    "event_code": 13,
+    "payload_type": "OnNewFriendshipRequestEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnNewFriendshipRequestEvent"
+  },
+  {
+    "class_name": "IFriendsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A1",
+    "method_name": "OnFriendRemovedEvent",
+    "method_token": "0x06005FCA",
+    "old_method_id": 0,
+    "source_line": 144996,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnFriendRemovedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnFriendRemovedEvent"
+      }
+    ],
+    "listener": "IFriendsRemoteEventListener",
+    "event_code": 17,
+    "payload_type": "OnFriendRemovedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnFriendRemovedEvent"
+  },
+  {
+    "class_name": "IGameEventRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A5",
+    "method_name": "OnProgressChallengeEvent",
+    "method_token": "0x06005FDB",
+    "old_method_id": 0,
+    "source_line": 145075,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnProgressChallengeEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnProgressChallengeEvent"
+      }
+    ],
+    "listener": "IGameEventRemoteEventListener",
+    "event_code": 108,
+    "payload_type": "OnProgressChallengeEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnProgressChallengeEvent"
+  },
+  {
+    "class_name": "IGameEventRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A5",
+    "method_name": "OnProgressGameEvent",
+    "method_token": "0x06005FDC",
+    "old_method_id": 0,
+    "source_line": 145079,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnProgressGameEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnProgressGameEvent"
+      }
+    ],
+    "listener": "IGameEventRemoteEventListener",
+    "event_code": 106,
+    "payload_type": "OnProgressGameEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnProgressGameEvent"
+  },
+  {
+    "class_name": "IGameEventRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A5",
+    "method_name": "OnProgressSharedGameEvent",
+    "method_token": "0x06005FDD",
+    "old_method_id": 0,
+    "source_line": 145083,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnProgressSharedGameEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnProgressSharedGameEvent"
+      }
+    ],
+    "listener": "IGameEventRemoteEventListener",
+    "event_code": 109,
+    "payload_type": "OnProgressSharedGameEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnProgressSharedGameEvent"
+  },
+  {
+    "class_name": "IGameEventRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A5",
+    "method_name": "OnGamePassChanged",
+    "method_token": "0x06005FDE",
+    "old_method_id": 0,
+    "source_line": 145087,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnGamePassChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnGamePassChangedEvent"
+      }
+    ],
+    "listener": "IGameEventRemoteEventListener",
+    "event_code": 107,
+    "payload_type": "OnGamePassChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnGamePassChangedEvent"
+  },
+  {
+    "class_name": "IGameEventRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008A5",
+    "method_name": "OnSharedGameEventLevelAchieved",
+    "method_token": "0x06005FDF",
+    "old_method_id": 0,
+    "source_line": 145091,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnSharedGameEventLevelAchieved",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnSharedGameEventLevelAchieved"
+      }
+    ],
+    "listener": "IGameEventRemoteEventListener",
+    "event_code": 110,
+    "payload_type": "OnSharedGameEventLevelAchieved",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnSharedGameEventLevelAchieved"
+  },
+  {
+    "class_name": "IGlobalChatRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008AA",
+    "method_name": "OnIncomingGlobalChatMessage",
+    "method_token": "0x06005FEA",
+    "old_method_id": 0,
+    "source_line": 145155,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnIncomingGlobalChatMessageEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnIncomingGlobalChatMessageEvent"
+      }
+    ],
+    "listener": "IGlobalChatRemoteEventListener",
+    "event_code": 1819829798,
+    "payload_type": "OnIncomingGlobalChatMessageEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnIncomingGlobalChatMessageEvent"
+  },
+  {
+    "class_name": "IInAppsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B2",
+    "method_name": "OnInAppEvent",
+    "method_token": "0x06005FF5",
+    "old_method_id": 0,
+    "source_line": 145236,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnInAppEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnInAppEvent"
+      }
+    ],
+    "listener": "IInAppsRemoteEventListener",
+    "event_code": 119,
+    "payload_type": "OnInAppEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnInAppEvent"
+  },
+  {
+    "class_name": "IInternalRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B3",
+    "method_name": "OnIpBanned",
+    "method_token": "0x06005FF6",
+    "old_method_id": 0,
+    "source_line": 145247,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnIpBanned",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnIpBanned"
+      }
+    ],
+    "listener": "IInternalRemoteEventListener",
+    "event_code": 1755369177,
+    "payload_type": "OnIpBanned",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnIpBanned"
+  },
+  {
+    "class_name": "IInternalRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B3",
+    "method_name": "OnGameDeactivated",
+    "method_token": "0x06005FF7",
+    "old_method_id": 0,
+    "source_line": 145251,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnGameDeactivated",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnGameDeactivated"
+      }
+    ],
+    "listener": "IInternalRemoteEventListener",
+    "event_code": 88558580,
+    "payload_type": "OnGameDeactivated",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnGameDeactivated"
+  },
+  {
+    "class_name": "IInternalRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B3",
+    "method_name": "OnDeviceBanned",
+    "method_token": "0x06005FF8",
+    "old_method_id": 0,
+    "source_line": 145255,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnDeviceBanned",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnDeviceBanned"
+      }
+    ],
+    "listener": "IInternalRemoteEventListener",
+    "event_code": 757623112,
+    "payload_type": "OnDeviceBanned",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnDeviceBanned"
+  },
+  {
+    "class_name": "IInternalRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B3",
+    "method_name": "OnPlayerBanned",
+    "method_token": "0x06005FF9",
+    "old_method_id": 0,
+    "source_line": 145259,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerBanned",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerBanned"
+      }
+    ],
+    "listener": "IInternalRemoteEventListener",
+    "event_code": 1433473427,
+    "payload_type": "OnPlayerBanned",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerBanned"
+  },
+  {
+    "class_name": "IInternalRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B3",
+    "method_name": "OnPlayerKicked",
+    "method_token": "0x06005FFA",
+    "old_method_id": 0,
+    "source_line": 145263,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerKicked",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerKicked"
+      }
+    ],
+    "listener": "IInternalRemoteEventListener",
+    "event_code": 1698193370,
+    "payload_type": "OnPlayerKicked",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerKicked"
+  },
+  {
+    "class_name": "IInventoryRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B4",
+    "method_name": "OnInventoryChanged",
+    "method_token": "0x06005FFB",
+    "old_method_id": 0,
+    "source_line": 145274,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnInventoryChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnInventoryChangedEvent"
+      }
+    ],
+    "listener": "IInventoryRemoteEventListener",
+    "event_code": 111,
+    "payload_type": "OnInventoryChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnInventoryChangedEvent"
+  },
+  {
+    "class_name": "IInventoryRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B4",
+    "method_name": "OnCouponActivated",
+    "method_token": "0x06005FFC",
+    "old_method_id": 0,
+    "source_line": 145278,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnCouponActivatedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnCouponActivatedEvent"
+      }
+    ],
+    "listener": "IInventoryRemoteEventListener",
+    "event_code": 112,
+    "payload_type": "OnCouponActivatedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnCouponActivatedEvent"
+  },
+  {
+    "class_name": "IMarketplaceRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B7",
+    "method_name": "OnPlayerRequestOpened",
+    "method_token": "0x0600600B",
+    "old_method_id": 0,
+    "source_line": 145344,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerRequestOpenedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerRequestOpenedEvent"
+      }
+    ],
+    "listener": "IMarketplaceRemoteEventListener",
+    "event_code": 5,
+    "payload_type": "OnPlayerRequestOpenedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerRequestOpenedEvent"
+  },
+  {
+    "class_name": "IMarketplaceRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B7",
+    "method_name": "OnTradeRequestClosed",
+    "method_token": "0x0600600C",
+    "old_method_id": 0,
+    "source_line": 145348,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnTradeRequestClosedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnTradeRequestClosedEvent"
+      }
+    ],
+    "listener": "IMarketplaceRemoteEventListener",
+    "event_code": 2,
+    "payload_type": "OnTradeRequestClosedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnTradeRequestClosedEvent"
+  },
+  {
+    "class_name": "IMarketplaceRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B7",
+    "method_name": "OnPlayerRequestClosed",
+    "method_token": "0x0600600D",
+    "old_method_id": 0,
+    "source_line": 145352,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerRequestClosedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerRequestClosedEvent"
+      }
+    ],
+    "listener": "IMarketplaceRemoteEventListener",
+    "event_code": 4,
+    "payload_type": "OnPlayerRequestClosedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerRequestClosedEvent"
+  },
+  {
+    "class_name": "IMarketplaceRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B7",
+    "method_name": "OnTradeUpdated",
+    "method_token": "0x0600600E",
+    "old_method_id": 0,
+    "source_line": 145356,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnTradeUpdatedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnTradeUpdatedEvent"
+      }
+    ],
+    "listener": "IMarketplaceRemoteEventListener",
+    "event_code": 1,
+    "payload_type": "OnTradeUpdatedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnTradeUpdatedEvent"
+  },
+  {
+    "class_name": "IMarketplaceRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B7",
+    "method_name": "OnTradeRequestOpened",
+    "method_token": "0x0600600F",
+    "old_method_id": 0,
+    "source_line": 145360,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnTradeRequestOpenedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnTradeRequestOpenedEvent"
+      }
+    ],
+    "listener": "IMarketplaceRemoteEventListener",
+    "event_code": 3,
+    "payload_type": "OnTradeRequestOpenedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnTradeRequestOpenedEvent"
+  },
+  {
+    "class_name": "IMatchesRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008B9",
+    "method_name": "OnMatchFinished",
+    "method_token": "0x0600601C",
+    "old_method_id": 0,
+    "source_line": 145414,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnMatchFinishedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnMatchFinishedEvent"
+      }
+    ],
+    "listener": "IMatchesRemoteEventListener",
+    "event_code": 95,
+    "payload_type": "OnMatchFinishedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnMatchFinishedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyDataChangedEvent",
+    "method_token": "0x06006020",
+    "old_method_id": 0,
+    "source_line": 145441,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyDataChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyDataChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 61,
+    "payload_type": "OnLobbyDataChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyDataChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyTypeChangedEvent",
+    "method_token": "0x06006021",
+    "old_method_id": 0,
+    "source_line": 145445,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyTypeChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyTypeChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 70,
+    "payload_type": "OnLobbyTypeChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyTypeChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyPlayerTypeChangedEvent",
+    "method_token": "0x06006022",
+    "old_method_id": 0,
+    "source_line": 145449,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyPlayerTypeChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyPlayerTypeChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 78,
+    "payload_type": "OnLobbyPlayerTypeChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyPlayerTypeChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyGameServerChangedEvent",
+    "method_token": "0x06006023",
+    "old_method_id": 0,
+    "source_line": 145453,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyGameServerChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyGameServerChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 80,
+    "payload_type": "OnLobbyGameServerChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyGameServerChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyMaxSpectatorsChangedEvent",
+    "method_token": "0x06006024",
+    "old_method_id": 0,
+    "source_line": 145457,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyMaxSpectatorsChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyMaxSpectatorsChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 71,
+    "payload_type": "OnLobbyMaxSpectatorsChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyMaxSpectatorsChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnPlayerKickedFromLobbyEvent",
+    "method_token": "0x06006025",
+    "old_method_id": 0,
+    "source_line": 145461,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerKickedFromLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerKickedFromLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 74,
+    "payload_type": "OnPlayerKickedFromLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerKickedFromLobbyEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyOwnerChangedEvent",
+    "method_token": "0x06006026",
+    "old_method_id": 0,
+    "source_line": 145465,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyOwnerChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyOwnerChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 73,
+    "payload_type": "OnLobbyOwnerChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyOwnerChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnNewSpectatorJoinedLobbyEvent",
+    "method_token": "0x06006027",
+    "old_method_id": 0,
+    "source_line": 145469,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnNewSpectatorJoinedLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnNewSpectatorJoinedLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 76,
+    "payload_type": "OnNewSpectatorJoinedLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnNewSpectatorJoinedLobbyEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyChatMessageEvent",
+    "method_token": "0x06006028",
+    "old_method_id": 0,
+    "source_line": 145473,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyChatMessageEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyChatMessageEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 64,
+    "payload_type": "OnLobbyChatMessageEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyChatMessageEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnNewPlayerInvitedToLobbyEvent",
+    "method_token": "0x06006029",
+    "old_method_id": 0,
+    "source_line": 145477,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnNewPlayerInvitedToLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnNewPlayerInvitedToLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 63,
+    "payload_type": "OnNewPlayerInvitedToLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnNewPlayerInvitedToLobbyEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyPhotonGameChangedEvent",
+    "method_token": "0x0600602A",
+    "old_method_id": 0,
+    "source_line": 145481,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyPhotonGameChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyPhotonGameChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 68,
+    "payload_type": "OnLobbyPhotonGameChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyPhotonGameChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnRevokeInviteToLobbyEvent",
+    "method_token": "0x0600602B",
+    "old_method_id": 0,
+    "source_line": 145485,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnRevokeInviteToLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnRevokeInviteToLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 72,
+    "payload_type": "OnRevokeInviteToLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnRevokeInviteToLobbyEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyJoinableChangedEvent",
+    "method_token": "0x0600602C",
+    "old_method_id": 0,
+    "source_line": 145489,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyJoinableChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyJoinableChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 62,
+    "payload_type": "OnLobbyJoinableChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyJoinableChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnNewPlayerJoinedLobbyEvent",
+    "method_token": "0x0600602D",
+    "old_method_id": 0,
+    "source_line": 145493,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnNewPlayerJoinedLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnNewPlayerJoinedLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 66,
+    "payload_type": "OnNewPlayerJoinedLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnNewPlayerJoinedLobbyEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnRefuseInviteToLobbyEvent",
+    "method_token": "0x0600602E",
+    "old_method_id": 0,
+    "source_line": 145497,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnRefuseInviteToLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnRefuseInviteToLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 75,
+    "payload_type": "OnRefuseInviteToLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnRefuseInviteToLobbyEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyNameChangedEvent",
+    "method_token": "0x0600602F",
+    "old_method_id": 0,
+    "source_line": 145501,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyNameChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyNameChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 81,
+    "payload_type": "OnLobbyNameChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyNameChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnPlayerLeftLobbyEvent",
+    "method_token": "0x06006030",
+    "old_method_id": 0,
+    "source_line": 145505,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerLeftLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerLeftLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 69,
+    "payload_type": "OnPlayerLeftLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerLeftLobbyEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnLobbyMaxMembersChangedEvent",
+    "method_token": "0x06006031",
+    "old_method_id": 0,
+    "source_line": 145509,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnLobbyMaxMembersChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnLobbyMaxMembersChangedEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 67,
+    "payload_type": "OnLobbyMaxMembersChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnLobbyMaxMembersChangedEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnReceivedInviteToLobbyEvent",
+    "method_token": "0x06006032",
+    "old_method_id": 0,
+    "source_line": 145513,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnReceivedInviteToLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnReceivedInviteToLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 65,
+    "payload_type": "OnReceivedInviteToLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnReceivedInviteToLobbyEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnNewSpectatorInvitedToLobbyEvent",
+    "method_token": "0x06006033",
+    "old_method_id": 0,
+    "source_line": 145517,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnNewSpectatorInvitedToLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnNewSpectatorInvitedToLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 77,
+    "payload_type": "OnNewSpectatorInvitedToLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnNewSpectatorInvitedToLobbyEvent"
+  },
+  {
+    "class_name": "IMatchmakingRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BB",
+    "method_name": "OnReceivedSpectatorInviteToLobbyEvent",
+    "method_token": "0x06006034",
+    "old_method_id": 0,
+    "source_line": 145521,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnReceivedSpectatorInviteToLobbyEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnReceivedSpectatorInviteToLobbyEvent"
+      }
+    ],
+    "listener": "IMatchmakingRemoteEventListener",
+    "event_code": 79,
+    "payload_type": "OnReceivedSpectatorInviteToLobbyEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnReceivedSpectatorInviteToLobbyEvent"
+  },
+  {
+    "class_name": "IMessagesRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008BD",
+    "method_name": "OnMsgFromFriend",
+    "method_token": "0x06006047",
+    "old_method_id": 0,
+    "source_line": 145593,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnMsgFromFriendEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnMsgFromFriendEvent"
+      }
+    ],
+    "listener": "IMessagesRemoteEventListener",
+    "event_code": 121,
+    "payload_type": "OnMsgFromFriendEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnMsgFromFriendEvent"
+  },
+  {
+    "class_name": "IOfferRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008C2",
+    "method_name": "OnOfferChanged",
+    "method_token": "0x06006058",
+    "old_method_id": 0,
+    "source_line": 145689,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnOfferChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnOfferChangedEvent"
+      }
+    ],
+    "listener": "IOfferRemoteEventListener",
+    "event_code": 377017035,
+    "payload_type": "OnOfferChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnOfferChangedEvent"
+  },
+  {
+    "class_name": "IOfferWallRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008C3",
+    "method_name": "OnOfferWallRewarded",
+    "method_token": "0x06006059",
+    "old_method_id": 0,
+    "source_line": 145700,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnOfferWallRewardedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnOfferWallRewardedEvent"
+      }
+    ],
+    "listener": "IOfferWallRemoteEventListener",
+    "event_code": 1794702531,
+    "payload_type": "OnOfferWallRewardedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnOfferWallRewardedEvent"
+  },
+  {
+    "class_name": "IPlayerRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008C4",
+    "method_name": "OnPlayerAttributesChanged",
+    "method_token": "0x0600605A",
+    "old_method_id": 0,
+    "source_line": 145711,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerAttributesChanged",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerAttributesChanged"
+      }
+    ],
+    "listener": "IPlayerRemoteEventListener",
+    "event_code": 300,
+    "payload_type": "OnPlayerAttributesChanged",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerAttributesChanged"
+  },
+  {
+    "class_name": "IPlayerStatsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008C6",
+    "method_name": "OnStatsUpdatedQueue",
+    "method_token": "0x06006064",
+    "old_method_id": 0,
+    "source_line": 145756,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnStatsUpdatedQueueEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnStatsUpdatedQueueEvent"
+      }
+    ],
+    "listener": "IPlayerStatsRemoteEventListener",
+    "event_code": 2123336607,
+    "payload_type": "OnStatsUpdatedQueueEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnStatsUpdatedQueueEvent"
+  },
+  {
+    "class_name": "IPlayerStatsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008C6",
+    "method_name": "OnStatsUpdated",
+    "method_token": "0x06006065",
+    "old_method_id": 0,
+    "source_line": 145760,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnStatsUpdatedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnStatsUpdatedEvent"
+      }
+    ],
+    "listener": "IPlayerStatsRemoteEventListener",
+    "event_code": 101,
+    "payload_type": "OnStatsUpdatedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnStatsUpdatedEvent"
+  },
+  {
+    "class_name": "IReferralRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008C9",
+    "method_name": "OnOnPlayerStateChangedEvent",
+    "method_token": "0x0600606C",
+    "old_method_id": 0,
+    "source_line": 145802,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerStateChangedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerStateChangedEvent"
+      }
+    ],
+    "listener": "IReferralRemoteEventListener",
+    "event_code": 140,
+    "payload_type": "OnPlayerStateChangedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerStateChangedEvent"
+  },
+  {
+    "class_name": "IRentMarketRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008CC",
+    "method_name": "OnPlayerRequestOpened",
+    "method_token": "0x06006073",
+    "old_method_id": 0,
+    "source_line": 145845,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerRentRequestOpenedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerRentRequestOpenedEvent"
+      }
+    ],
+    "listener": "IRentMarketRemoteEventListener",
+    "event_code": 134,
+    "payload_type": "OnPlayerRentRequestOpenedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerRentRequestOpenedEvent"
+  },
+  {
+    "class_name": "IRentMarketRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008CC",
+    "method_name": "OnTradeUpdated",
+    "method_token": "0x06006074",
+    "old_method_id": 0,
+    "source_line": 145849,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnRentTradeUpdatedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnRentTradeUpdatedEvent"
+      }
+    ],
+    "listener": "IRentMarketRemoteEventListener",
+    "event_code": 130,
+    "payload_type": "OnRentTradeUpdatedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnRentTradeUpdatedEvent"
+  },
+  {
+    "class_name": "IRentMarketRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008CC",
+    "method_name": "OnPlayerRequestClosed",
+    "method_token": "0x06006075",
+    "old_method_id": 0,
+    "source_line": 145853,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnPlayerRentRequestClosedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnPlayerRentRequestClosedEvent"
+      }
+    ],
+    "listener": "IRentMarketRemoteEventListener",
+    "event_code": 133,
+    "payload_type": "OnPlayerRentRequestClosedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnPlayerRentRequestClosedEvent"
+  },
+  {
+    "class_name": "IRentMarketRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008CC",
+    "method_name": "OnTradeRequestClosed",
+    "method_token": "0x06006076",
+    "old_method_id": 0,
+    "source_line": 145857,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnRentTradeRequestClosedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnRentTradeRequestClosedEvent"
+      }
+    ],
+    "listener": "IRentMarketRemoteEventListener",
+    "event_code": 131,
+    "payload_type": "OnRentTradeRequestClosedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnRentTradeRequestClosedEvent"
+  },
+  {
+    "class_name": "IRentMarketRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008CC",
+    "method_name": "OnTradeRequestOpened",
+    "method_token": "0x06006077",
+    "old_method_id": 0,
+    "source_line": 145861,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnRentTradeRequestOpenedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnRentTradeRequestOpenedEvent"
+      }
+    ],
+    "listener": "IRentMarketRemoteEventListener",
+    "event_code": 132,
+    "payload_type": "OnRentTradeRequestOpenedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnRentTradeRequestOpenedEvent"
+  },
+  {
+    "class_name": "ISystemMessagesRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008D1",
+    "method_name": "OnSystemMessageReceived",
+    "method_token": "0x06006084",
+    "old_method_id": 0,
+    "source_line": 145934,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnSystemMessageReceivedEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnSystemMessageReceivedEvent"
+      }
+    ],
+    "listener": "ISystemMessagesRemoteEventListener",
+    "event_code": 126,
+    "payload_type": "OnSystemMessageReceivedEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnSystemMessageReceivedEvent"
+  }
+]

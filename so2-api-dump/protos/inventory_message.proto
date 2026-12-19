@@ -1,0 +1,673 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "currency_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum PropertySetByType {
+  GAME_SERVER = 0;
+  CLIENT = 2;
+}
+
+enum RetrievableType {
+  UNREMOVABLE = 0;
+  REMOVABLE = 1;
+  RETRIEVABLE = 2;
+}
+
+message BlockedAction {
+  bool blockMarketplace = 1;
+  optional int64 blockMarketplaceUntil = 2;
+  optional int64 blockedAndExpiresAt = 3;
+  optional int64 blockedAndHiddenUntil = 4;
+}
+
+message PlayerInventory {
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 1;
+  repeated .com.axlebolt.bolt.PlayerInventoryItem inventoryItems = 2;
+}
+
+message PlayerInventoryItem {
+  int32 id = 1;
+  int32 itemDefinitionId = 2;
+  int32 quantity = 3;
+  int32 flags = 4;
+  int64 date = 5;
+  map<string, .com.axlebolt.bolt.ItemModificationValue> modifications = 6;
+  .com.axlebolt.bolt.BlockedAction block = 7;
+  bool isPublic = 8;
+  int32 newItemsQuantity = 9;
+}
+
+message PlayerInventoryItemHistory {
+  int32 itemDefinitionId = 2;
+  int32 quantity = 3;
+  int32 flags = 4;
+  map<string, .com.axlebolt.bolt.ItemModificationValue> modifications = 6;
+  .com.axlebolt.bolt.BlockedAction block = 7;
+  reserved 1;
+  reserved 5;
+}
+
+message InventoryItemDefinition {
+  int32 id = 1;
+  string displayName = 2;
+  map<string, string> properties = 3;
+  repeated .com.axlebolt.bolt.CurrencyAmount buyPrice = 4;
+  repeated .com.axlebolt.bolt.CurrencyAmount sellPrice = 5;
+  bool canBeTraded = 6;
+  map<string, .com.axlebolt.bolt.InventoryItemPropertyDefinition> definitions = 7;
+  int32 maxStackSize = 8;
+  bool canBeRented = 9;
+  optional int64 marketAvailableFromDate = 10;
+}
+
+message InventoryItemPropertyDefinitions {
+  int32 itemDefinitionId = 1;
+  map<string, .com.axlebolt.bolt.InventoryItemPropertyDefinition> definitions = 2;
+}
+
+message InventoryItemPropertyDefinition {
+  string name = 1;
+  .com.axlebolt.bolt.PropertyType propertyType = 2;
+  bool saveInTrade = 3;
+  .com.axlebolt.bolt.PropertySetByType setByType = 4;
+  .com.axlebolt.bolt.RetrievableType retrievable = 5 [deprecated = true];
+  int32 boundExclusive = 6;
+  int32 originInclusive = 7;
+}
+
+message InventoryItemAmount {
+  int32 inventoryItemDefinitionId = 1;
+  int32 value = 2;
+}
+
+message PropertyBasedAmount {
+  map<string, string> property = 1;
+  int32 amount = 2;
+}
+
+message ResultPropertyBasedAmount {
+  .com.axlebolt.bolt.PropertyBasedAmount propertyBasedAmount = 1;
+  repeated string computableProperty = 2;
+}
+
+message InventoryItemStackAmount {
+  int32 inventoryItemStackId = 1;
+  int32 value = 2;
+  int32 itemDefinitionId = 3;
+}
+
+message Coupon {
+  string couponId = 1;
+  int32 maxActivationsQuantity = 2;
+  int32 remainingActivationsQuantity = 3;
+  .com.axlebolt.bolt.RewardInfo rewardInfo = 4;
+}
+
+message ExchangeResult {
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 1;
+  repeated .com.axlebolt.bolt.PlayerInventoryItem inventoryItems = 2;
+  repeated .com.axlebolt.bolt.StatAmount stats = 3;
+}
+
+message ExchangeRecipeResult {
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 1;
+  repeated .com.axlebolt.bolt.PlayerInventoryItem addedItems = 2;
+  repeated .com.axlebolt.bolt.PlayerInventoryItem changedItems = 3;
+  repeated .com.axlebolt.bolt.StatAmount stats = 4;
+}
+
+message ExecuteRecipeByServer {
+  string recipeCode = 1;
+  repeated string gpids = 2;
+}
+
+message ExecuteRecipeByServerResult {
+  string recipeCode = 1;
+  repeated .com.axlebolt.bolt.ExecuteRecipeByServerPlayerResult results = 2;
+}
+
+message ExecuteRecipeByServerPlayerResult {
+  string gpid = 1;
+  bool success = 2;
+  .com.axlebolt.bolt.ExchangeResult exchangeResult = 3;
+}
+
+message RecipeComponents {
+  repeated .com.axlebolt.bolt.ComponentItemAmount items = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 2;
+  repeated .com.axlebolt.bolt.PropertyBasedAmount propertyBasedAmounts = 3;
+}
+
+message ExchangeEntity {
+  option deprecated = true;
+  repeated .com.axlebolt.bolt.InventoryItemAmount items = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 2;
+}
+
+message ComponentItemAmount {
+  int32 inventoryItemDefinitionId = 1;
+  int32 value = 2;
+  bool isExpiring = 3;
+}
+
+message RecipeResult {
+  repeated .com.axlebolt.bolt.InventoryItemAmount items = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 2;
+  repeated .com.axlebolt.bolt.ResultPropertyBasedAmount propertyBasedAmounts = 3;
+  repeated .com.axlebolt.bolt.ProgressGameEventAmount progressGameEventAmounts = 4;
+  repeated .com.axlebolt.bolt.StatAmount statAmounts = 5;
+  repeated string recipes = 6;
+}
+
+message GuaranteedResult {
+  map<int32, .com.axlebolt.bolt.RecipeResult> specified = 1;
+  .com.axlebolt.bolt.RegularResult regularResult = 2;
+}
+
+message RegularResult {
+  .com.axlebolt.bolt.RecipeResult result = 1;
+  int32 step = 2;
+}
+
+message ItemModifications {
+  int32 id = 1;
+  map<string, .com.axlebolt.bolt.ItemModificationValue> modifications = 2;
+  int32 itemDefinitionId = 3;
+}
+
+message ItemModificationValue {
+  .com.axlebolt.bolt.PropertyType type = 1;
+  int32 intValue = 2;
+  float floatValue = 3;
+  string stringValue = 4;
+  bool booleanValue = 5;
+  int64 longValue = 6;
+}
+
+message ItemFlags {
+  map<int32, int32> flags = 1;
+}
+
+message RewardInfo {
+  repeated .com.axlebolt.bolt.InventoryItemAmount items = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 2;
+  repeated .com.axlebolt.bolt.RecipeInfoLite recipes = 3;
+  .com.axlebolt.bolt.ExpiringRuleInfo expiringRule = 4;
+}
+
+message ExpiringRuleInfo {
+  oneof expiringParameters {
+    int64 expiresAfter = 1;
+    int64 expiresAt = 2;
+  }
+}
+
+message RecipeInfoLite {
+  string recipe = 1;
+  repeated .com.axlebolt.bolt.ExchangeEntity entities = 2 [deprecated = true];
+  .com.axlebolt.bolt.ExpiringRuleInfo expiringRule = 3;
+  repeated .com.axlebolt.bolt.RecipeResult results = 4;
+}
+
+message GivenReward {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem items = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 2;
+  repeated .com.axlebolt.bolt.PlayerInventoryItem changedItems = 3;
+  repeated .com.axlebolt.bolt.StatAmount stats = 4;
+}
+
+message AddedInventory {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem items = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 2;
+}
+
+message RemovedInventory {
+  repeated .com.axlebolt.bolt.InventoryItemStackAmount items = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 2;
+}
+
+message StatAmount {
+  string statId = 1;
+  .com.axlebolt.bolt.PropertyType propertyType = 2;
+  int32 intValue = 3;
+  float floatValue = 4;
+  int64 longValue = 5;
+}
+
+message ProgressGameEventAmount {
+  string eventCode = 1;
+  int32 points = 2;
+}
+
+message GetInventoryItemDefinitionsRequest {
+  string lastUpdated = 1;
+}
+
+message GetInventoryItemDefinitionsResponse {
+  repeated .com.axlebolt.bolt.InventoryItemDefinition inventoryItemDefinitions = 1;
+  string lastUpdated = 2;
+}
+
+message GetInventoryItemPropertyDefinitionsRequest {
+  string lastUpdated = 1;
+}
+
+message GetInventoryItemPropertyDefinitionsResponse {
+  repeated .com.axlebolt.bolt.InventoryItemPropertyDefinitions inventoryItemPropertyDefinitions = 1;
+  string lastUpdated = 2;
+}
+
+message GetPlayerInventoryRequest {
+}
+
+message GetPlayerInventoryResponse {
+  .com.axlebolt.bolt.PlayerInventory playerInventory = 1;
+}
+
+message GetOtherPlayerItemsRequest {
+  string gpid = 1;
+  repeated int32 itemDefinitionIds = 2;
+}
+
+message GetOtherPlayerItemsResponse {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItems = 1;
+}
+
+message GetAllOtherPlayerPublicItemsRequest {
+  string gpid = 1;
+  .com.axlebolt.bolt.FlagFilter flagFilter = 2;
+}
+
+message GetAllOtherPlayerPublicItemsResponse {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItems = 1;
+}
+
+message BuyInventoryItemRequest {
+  int32 itemDefinitionId = 1;
+  int32 quantity = 2;
+  int32 currencyId = 3;
+  bool toManyItems = 4;
+}
+
+message BuyInventoryItemResponse {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItems = 1;
+}
+
+message SellInventoryItemRequest {
+  int32 inventoryItemId = 1;
+  int32 quantity = 2;
+  int32 currencyId = 3;
+  int32 itemDefinitionId = 4;
+}
+
+message SellInventoryItemResponse {
+  .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItem = 1;
+}
+
+message ConsumeInventoryItemRequest {
+  int32 inventoryItemId = 1;
+  int32 quantity = 2;
+  int32 itemDefinitionId = 3;
+}
+
+message ConsumeInventoryItemResponse {
+  .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItem = 1;
+}
+
+message ApplyInventoryItemRequest {
+  int32 consumedItemId = 1;
+  int32 appliedItemId = 2;
+  string appliedPropertyName = 3;
+  bool isRemovable = 4;
+}
+
+message ApplyInventoryItemResponse {
+  .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItem = 1;
+}
+
+message MountInventoryItemRequest {
+  int32 consumedItemId = 1;
+  int32 modifiedItemId = 2;
+  string modificationName = 3;
+}
+
+message MountInventoryItemResponse {
+  .com.axlebolt.bolt.PlayerInventoryItem modifiedItem = 1;
+  .com.axlebolt.bolt.PlayerInventoryItem unmountedItem = 2;
+}
+
+message UnmountInventoryItemRequest {
+  int32 modifiedItemId = 1;
+  string modificationName = 2;
+}
+
+message UnmountInventoryItemResponse {
+  .com.axlebolt.bolt.PlayerInventoryItem unmountedItem = 1;
+}
+
+message TransferInventoryItemsRequest {
+  int32 fromItemId = 1;
+  int32 toItemId = 2;
+  int32 quantity = 3;
+}
+
+message TransferInventoryItemsResponse {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItems = 1;
+}
+
+message TradeInventoryItemsRequest {
+  repeated int32 localItemId = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount localCurrencyAmount = 2;
+  int64 remoteGpid = 3;
+  repeated int32 remoteItemId = 4;
+  repeated .com.axlebolt.bolt.CurrencyAmount remoteCurrencyAmount = 5;
+}
+
+message TradeInventoryItemsResponse {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItems = 1;
+}
+
+message ExecuteRecipeRequest {
+  string recipeCode = 1;
+  repeated int32 inventoryItemIds = 3;
+  int32 executionMultiplier = 4;
+  reserved 2;
+}
+
+message GetRecipeStateRequest {
+  string recipeCode = 1;
+}
+
+message GetRecipeStateResponse {
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 1;
+  repeated .com.axlebolt.bolt.ResultSuite resultSuites = 2;
+  int32 currentExecutionCount = 3;
+}
+
+message ResultSuite {
+  float probability = 1;
+  repeated int32 itemDefinitionIds = 2;
+}
+
+message ExecuteRecipeEncrypted2Response {
+  .com.axlebolt.bolt.ExchangeRecipeResult exchangeResult = 1;
+}
+
+message ExecuteRecipeResponse {
+  .com.axlebolt.bolt.ExchangeResult exchangeResult = 1;
+}
+
+message ExecuteRecipeByServerRequest {
+  repeated .com.axlebolt.bolt.ExecuteRecipeByServer executeRecipeRequests = 1;
+}
+
+message GetRecipeInfoRequest {
+  repeated string recipeCodes = 1;
+}
+
+message GetRecipeInfoResponse {
+  repeated .com.axlebolt.bolt.RecipeInfoResponse recipeInfos = 1;
+}
+
+message RecipeInfoResponse {
+  string recipe = 1;
+  .com.axlebolt.bolt.RecipeComponents components = 2;
+  repeated .com.axlebolt.bolt.RecipeResult results = 3;
+  .com.axlebolt.bolt.GuaranteedResult guaranteedResult = 4;
+  .com.axlebolt.bolt.ExpiringRuleInfo expiringRule = 5;
+}
+
+message GetPlayerInventoryByServerRequest {
+  string gpid = 1;
+}
+
+message GetPlayerInventoryByServerResponse {
+  .com.axlebolt.bolt.PlayerInventory playerInventory = 1;
+}
+
+message PlayerInventoryItemsByServerRequest {
+  .com.axlebolt.bolt.FlagFilter flagFilter = 1;
+  repeated string gpids = 2;
+}
+
+message FlagFilter {
+  enum MaskOperation {
+    EQUALS = 0;
+    BITS_ANY_SET = 1;
+    BITS_ALL_SET = 2;
+  }
+  int32 mask = 1;
+  .com.axlebolt.bolt.FlagFilter.MaskOperation operation = 2;
+}
+
+message PlayerInventoryItemsByServerResponse {
+  repeated .com.axlebolt.bolt.FilteredItems filteredItems = 1;
+}
+
+message FilteredItems {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem items = 1;
+  string gpid = 2;
+}
+
+message ExecuteRecipeByServerResponse {
+  repeated .com.axlebolt.bolt.ExecuteRecipeByServerResult results = 1;
+}
+
+message GetRecipeStatusRequest {
+  option deprecated = true;
+  string recipeCode = 1;
+}
+
+message GetRecipeStatusResponse {
+  option deprecated = true;
+  bool executionIntervalOk = 1;
+  bool executionTimingOk = 2;
+  int32 timesExecutedTotal = 3;
+  int64 msUntilNextExecution = 4;
+}
+
+message GetRecipeStatusesRequest {
+  repeated string recipeCodes = 1;
+}
+
+message GetRecipeStatusesResponse {
+  repeated .com.axlebolt.bolt.RecipeStatus statuses = 1;
+}
+
+message RecipeStatus {
+  string recipeCode = 1;
+  bool availableToExecute = 2;
+  int32 timesExecutedTotal = 3;
+  int64 msUntilNextExecution = 4;
+}
+
+message SetInventoryItemFlagsRequest {
+  .com.axlebolt.bolt.ItemFlags itemFlags = 1;
+}
+
+message SetInventoryItemFlagsResponse {
+}
+
+message SetItemsModificationsRequest {
+  repeated .com.axlebolt.bolt.ItemModifications itemsModifications = 1;
+}
+
+message SetItemsModificationsResponse {
+}
+
+message RemoveItemModificationRequest {
+  int32 itemId = 1;
+  string propertyName = 2;
+  int32 itemDefinitionId = 3;
+}
+
+message RemoveItemModificationResponse {
+  .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItem = 1;
+}
+
+message GenerateCouponRequest {
+  repeated .com.axlebolt.bolt.InventoryItemStackAmount stackAmount = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencyAmount = 2;
+  int32 maxActivationsQuantity = 3;
+}
+
+message GenerateCouponResponse {
+  string couponId = 1;
+}
+
+message ActivateCouponRequest {
+  string couponId = 1;
+}
+
+message ActivateCouponResponse {
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 1;
+  repeated .com.axlebolt.bolt.PlayerInventoryItem inventoryItems = 2;
+}
+
+message GetPlayerCouponsRequest {
+  .com.axlebolt.bolt.Offset offset = 1;
+}
+
+message GetPlayerCouponsResponse {
+  repeated .com.axlebolt.bolt.Coupon coupon = 1;
+}
+
+message GetGeneratedCouponsRequest {
+  .com.axlebolt.bolt.Offset offset = 1;
+}
+
+message GetGeneratedCouponsResponse {
+  repeated .com.axlebolt.bolt.Coupon coupon = 1;
+}
+
+message OnCouponActivatedEvent {
+  .com.axlebolt.bolt.GivenReward reward = 1;
+}
+
+message OnInventoryChangedEvent {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem addedItems = 1;
+  repeated .com.axlebolt.bolt.PlayerInventoryItem changedItems = 2;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 3;
+}
+
+message ConsumedItems {
+  string gpid = 1;
+  repeated .com.axlebolt.bolt.InventoryItemStackAmount items = 2;
+}
+
+message ConsumeItemsByServerRequest {
+  repeated .com.axlebolt.bolt.ConsumedItems consumptions = 1;
+}
+
+message ConsumeItemsByServerResponse {
+}
+
+message RewardInventoryItemAmount {
+  int32 itemDefinitionId = 1;
+  int32 quantity = 2;
+  int32 flags = 3;
+  map<string, .com.axlebolt.bolt.ItemModificationValue> properties = 4;
+}
+
+message GiveInventoryByServer {
+  repeated string gpids = 1;
+  repeated .com.axlebolt.bolt.RewardInventoryItemAmount items = 2;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 3;
+}
+
+message GiveInventoryByServerRequest {
+  repeated .com.axlebolt.bolt.GiveInventoryByServer requests = 1;
+}
+
+message GiveInventoryByServerResult {
+  bool success = 1;
+  string gpid = 2;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 3;
+  repeated .com.axlebolt.bolt.PlayerInventoryItem inventoryItems = 4;
+}
+
+message GiveInventoryByServerRequestResult {
+  repeated .com.axlebolt.bolt.GiveInventoryByServerResult results = 1;
+}
+
+message GiveInventoryByServerResponse {
+  repeated .com.axlebolt.bolt.GiveInventoryByServerRequestResult results = 2;
+}
+
+message SetItemsModificationsByServerRequest {
+  repeated .com.axlebolt.bolt.SetPlayerItemsModifications requests = 1;
+}
+
+message SetPlayerItemsModifications {
+  string gpid = 1;
+  repeated .com.axlebolt.bolt.ItemModifications sets = 2;
+  repeated .com.axlebolt.bolt.ItemModificationsIncrement increments = 3;
+}
+
+message SetItemsModificationsByServerResponse {
+  repeated .com.axlebolt.bolt.SetPlayerItemsModificationsResult results = 1;
+}
+
+message SetPlayerItemsModificationsResult {
+  string gpid = 1;
+  bool success = 2;
+}
+
+message ItemModificationsIncrement {
+  int32 id = 1;
+  int32 itemDefinitionId = 2;
+  map<string, int64> increments = 3;
+}
+
+message SetInventoryItemPublicityRequest {
+  repeated .com.axlebolt.bolt.ChangePublicityItem items = 1;
+}
+
+message ChangePublicityItem {
+  int32 inventoryItemId = 1;
+  int32 itemDefinitionId = 2;
+  bool public = 3;
+}
+
+message SetInventoryItemPublicityResponse {
+  reserved 1;
+}
+
+message ChangeInventoryRequest {
+  message ResetNewItemsQuantity {
+    oneof params {
+      .com.axlebolt.bolt.ChangeInventoryRequest.Stacks stacks = 1;
+      bool reset_all = 2;
+    }
+  }
+  message Stacks {
+    repeated int32 stack_ids = 1;
+  }
+  .com.axlebolt.bolt.ItemFlags item_flags = 1;
+  .com.axlebolt.bolt.ChangeInventoryRequest.ResetNewItemsQuantity reset_new_items_quantity = 2;
+}
+
+message ChangeInventoryResponse {
+  message SkippedStacks {
+    enum SkipReason {
+      UNSPECIFIED = 0;
+      STACK_NOT_FOUND = 1;
+      STACK_HIDDEN = 2;
+    }
+    repeated int32 stack_ids = 1;
+    .com.axlebolt.bolt.ChangeInventoryResponse.SkippedStacks.SkipReason skip_reason = 2;
+  }
+  repeated .com.axlebolt.bolt.ChangeInventoryResponse.SkippedStacks skipped_stacks = 1;
+}
+
+message GetInventoryItemDefinitionsByServerRequest {
+}
+
+message GetInventoryItemDefinitionsByServerResponse {
+  repeated .com.axlebolt.bolt.InventoryItemDefinition inventoryItemDefinitions = 1;
+}

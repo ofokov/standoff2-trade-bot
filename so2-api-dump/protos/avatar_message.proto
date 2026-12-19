@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message DefaultAvatar {
+  string avatarId = 1;
+}
+
+message GetDefaultAvatarsRequest {
+  string lastUpdated = 1;
+}
+
+message GetDefaultAvatarsResponse {
+  repeated .com.axlebolt.bolt.DefaultAvatar avatars = 1;
+  string lastUpdated = 2;
+}

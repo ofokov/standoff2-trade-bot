@@ -1,0 +1,239 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "player_message.proto";
+import "currency_message.proto";
+import "friends_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum ClanType {
+  CLOSED = 0;
+  BY_REQUEST = 1;
+  OPENED = 2;
+}
+
+enum RequestType {
+  NONE_TYPE_REQUEST = 0;
+  OPEN_REQUEST = 1;
+  CLOSED_REQUEST = 2;
+}
+
+enum ClanMemberRolePermission {
+  CHANGE_CLAN_SETTINGS = 0;
+  ACCEPT_MEMBER = 1;
+  INVITE_MEMBER = 2;
+  KICK_MEMBER_LESS = 3;
+  KICK_MEMBER_EQUAL = 4;
+  ASSIGN_ROLE_LESS = 5;
+  ASSIGN_ROLE_EQUAL = 6;
+  CREATE_CLAN_BATTLE = 7;
+  JOIN_CLAN_BATTLE = 8;
+  UPGRADE_CLAN_MEMBERS_COUNT = 9;
+}
+
+enum MessageType {
+  CLANS_NONE_TYPE = 0;
+  CHAT_MESSAGE = 1;
+  LOG_MESSAGE = 2;
+}
+
+enum JoinClanType {
+  BY_ACCEPT_INVITE_REQUEST = 0;
+  BY_ACCEPT_JOIN_REQUEST = 1;
+  JOIN_TO_OPEN_CLAN = 2;
+  NONE_JOIN_TYPE = 3;
+}
+
+message Clan {
+  string id = 1;
+  string name = 2;
+  string tag = 3;
+  .com.axlebolt.bolt.ClanType clanType = 4;
+  string avatarId = 5;
+  int64 createDate = 6;
+  int32 mebersCount = 7;
+  int32 maxMemberCount = 8;
+  string description = 9;
+}
+
+message ClanMember {
+  .com.axlebolt.bolt.PlayerFriend playerFriend = 1;
+  string clanId = 2;
+  int32 roleId = 3;
+  int64 createDate = 4;
+}
+
+message ClanInviteRequest {
+  string id = 1;
+  .com.axlebolt.bolt.Clan clan = 2;
+  .com.axlebolt.bolt.Player requestSender = 3 [deprecated = true];
+  int64 createDate = 4;
+  int64 closeDate = 5;
+  .com.axlebolt.bolt.RequestType requestType = 6;
+  .com.axlebolt.bolt.Player invitedPlayer = 7 [deprecated = true];
+  .com.axlebolt.bolt.PlayerFriend sender = 8;
+  .com.axlebolt.bolt.PlayerFriend invited = 9;
+}
+
+message ClanJoinRequest {
+  string id = 1;
+  .com.axlebolt.bolt.Clan clan = 2;
+  .com.axlebolt.bolt.Player requestSender = 3 [deprecated = true];
+  int64 createDate = 4;
+  int64 closeDate = 5;
+  .com.axlebolt.bolt.RequestType requestType = 6;
+  .com.axlebolt.bolt.PlayerFriend sender = 7;
+}
+
+message ClanMemberRole {
+  int32 id = 1;
+  string name = 2;
+  int32 level = 3;
+  string descripption = 4;
+  repeated .com.axlebolt.bolt.ClanMemberRolePermission permissions = 5;
+}
+
+message ClanSettings {
+  int32 initialMembersCount = 1;
+  int32 membersCountLimit = 2;
+  .com.axlebolt.bolt.CurrencyAmount membercCountUpgradeCost = 3;
+  .com.axlebolt.bolt.CurrencyAmount changeClanNameOrTagCost = 4;
+  .com.axlebolt.bolt.CurrencyAmount clanCreateCost = 5;
+}
+
+message ClanUserMessage {
+  string id = 1;
+  int64 timestamp = 2;
+  .com.axlebolt.bolt.MessageType messageType = 3;
+  .com.axlebolt.bolt.ClanChatMessage chatMessage = 4;
+  .com.axlebolt.bolt.ClanLogMessage logMessage = 6;
+}
+
+message ClanChatMessage {
+  string senderGpid = 1;
+  string message = 2;
+}
+
+message ClanLogMessage {
+  int32 clanLogType = 1;
+  int32 changedClanType = 2;
+  string changedClanName = 3;
+  string changedClanTag = 4;
+  string primaryMember = 5;
+  string secondaryMember = 6;
+  int32 changedMaxMemberCount = 7;
+  int32 assignedRole = 8;
+}
+
+message OnJoinRequestTakenEvent {
+  string requestId = 1;
+  .com.axlebolt.bolt.Player player = 2;
+}
+
+message OnJoinedToClanEvent {
+  .com.axlebolt.bolt.Clan clan = 1;
+}
+
+message OnInviteRequestAcceptedEvent {
+  .com.axlebolt.bolt.Player player = 1;
+}
+
+message OnMemberJoinedToClanEvent {
+  .com.axlebolt.bolt.ClanMember clanMember = 1;
+  .com.axlebolt.bolt.JoinClanType joinClanType = 2;
+  string joinRequestAcceptor = 3;
+}
+
+message OnKickedMemberEvent {
+  string kickerMemberId = 1;
+  string kickedMemberId = 2;
+}
+
+message OnInvitedToClanEvent {
+  string requestId = 1;
+  .com.axlebolt.bolt.Clan clan = 2;
+  .com.axlebolt.bolt.Player player = 3;
+}
+
+message OnAssignedRoleEvent {
+  int32 newRoleId = 1;
+  string assignatorMemberId = 2;
+  string assigneeMemberId = 3;
+}
+
+message OnAssignedLeaderRoleEvent {
+  int32 oldLeaderRole = 1;
+  string newLeaderId = 2;
+}
+
+message OnClanTypeChanged {
+  .com.axlebolt.bolt.ClanType newClanType = 1;
+}
+
+message OnClanTagAndNameChanged {
+  string newClanTag = 1;
+  string newClanName = 2;
+}
+
+message OnKickedEvent {
+  string kickingReason = 1;
+}
+
+message OnLeftFromClan {
+  string memberId = 1;
+}
+
+message OnIncomingClanMessage {
+  .com.axlebolt.bolt.ClanUserMessage message = 1;
+}
+
+message OnClanMaxMembersCountIncreased {
+  int32 newMembersCountValue = 1;
+}
+
+message OnIncomingClanChatMessageEvent {
+  .com.axlebolt.bolt.ClanUserMessage message = 1;
+}
+
+message OnJoinRequestCancelledEvent {
+}
+
+message OnInviteRequestCancelledEvent {
+}
+
+message OnInviteRequestDeclinedEvent {
+}
+
+message OnJoinRequestDeclinedEvent {
+}
+
+message OnClanMemberDeclinedRequestEvent {
+}
+
+message OnReadClosedInviteRequestEvent {
+}
+
+message OnClanAvatarChangedEvent {
+  string avatarId = 1;
+  bytes avatar = 2;
+}
+
+message OnClanDescriptionChangedEvent {
+  string description = 1;
+}
+
+message OnOnlineStatusChangedEvent {
+  .com.axlebolt.bolt.PlayerStatus onlineStatus = 1;
+}
+
+message OnPlayerNameChangedEvent {
+  string gpid = 1;
+  string name = 2;
+}
+
+message OnPlayerAvatarChangedEvent {
+  string gpid = 1;
+  string avatarId = 2;
+}

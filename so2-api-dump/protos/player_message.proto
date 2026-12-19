@@ -1,0 +1,266 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum AuthType {
+  TEST = 0;
+  GUEST = 1;
+  GOOGLE_PLAY = 2;
+  FACEBOOK = 3;
+  GAME_CENTER = 4;
+  APPLE_ID = 5;
+  HUAWEI = 6;
+  VK = 7;
+  BOLT_ID = 8;
+  TWITCH = 9;
+  OCT = 10;
+  YANDEX = 11;
+}
+
+enum OnlineStatus {
+  StateOffline = 0;
+  StateOnline = 1;
+  StateBusy = 2;
+  StateAway = 3;
+  StateSnooze = 4;
+  StateLookingToTrade = 5;
+  StateLookingToPlay = 6;
+}
+
+enum Role {
+  Tester = 0;
+  Youtuber = 1;
+  Cyberathlete = 2;
+}
+
+enum BanScope {
+  GLOBAL = 0;
+  MARKETPLACE = 1;
+  MARKETPLACE_SPECIAL = 2;
+  CHAT = 3;
+  CLAN_CHAT = 4;
+  LOBBY_CHAT = 5;
+  MATCH_CHAT = 6;
+}
+
+message PlayInGame {
+  string gameCode = 1;
+  string gameVersion = 2;
+  string lobbyId = 3;
+  .com.axlebolt.bolt.PhotonGame photonGame = 4;
+  reserved 5;
+}
+
+message PlayerStatus {
+  string gpid = 1;
+  .com.axlebolt.bolt.PlayInGame playInGame = 2;
+  .com.axlebolt.bolt.OnlineStatus onlineStatus = 3;
+}
+
+message Attributes {
+  map<string, .com.axlebolt.bolt.Attribute> map = 1;
+}
+
+message Attribute {
+  .com.axlebolt.bolt.PropertyType type = 1;
+  int32 int = 2;
+  float float = 3;
+  string string = 4;
+  bool boolean = 5;
+}
+
+message Player {
+  string gpid = 1;
+  string uid = 2;
+  string name = 3;
+  string avatarId = 4;
+  int32 timeInGame = 5;
+  .com.axlebolt.bolt.PlayerStatus playerStatus = 6;
+  int64 logoutDate = 7;
+  int64 registrationDate = 8;
+  .com.axlebolt.bolt.Attributes attributes = 9;
+  string testerRole = 10 [deprecated = true];
+  repeated .com.axlebolt.bolt.PlayerBan bans = 11;
+  bool deleted = 12;
+  repeated int32 tags = 13;
+  bool guest = 14;
+}
+
+message PlayerBan {
+  int32 banCode = 1;
+  string message = 2;
+  int64 until = 3;
+  .com.axlebolt.bolt.BanScope banScope = 4;
+}
+
+message OnPlayerAttributesChanged {
+  string gpid = 1;
+  .com.axlebolt.bolt.Attributes attributes = 2;
+  repeated string deleted = 3;
+}
+
+message OnPlayerBanned {
+  int32 banCode = 1;
+  string message = 2;
+  int64 until = 3;
+  .com.axlebolt.bolt.BanScope banScope = 4;
+}
+
+message OnDeviceBanned {
+  string deviceId = 1;
+}
+
+message OnIpBanned {
+  string ip = 1;
+}
+
+message OnPlayerKicked {
+  string message = 1;
+}
+
+message OnGameDeactivated {
+  int32 gameId = 1;
+}
+
+message PlayerSettings {
+  map<string, string> settings = 1;
+}
+
+message GetPlayerRequest {
+}
+
+message GetPlayerResponse {
+  .com.axlebolt.bolt.Player player = 1;
+  repeated int32 permissions = 2;
+  string uuid = 3;
+  string intercomHMAC = 4;
+  string email = 5;
+}
+
+message GetPlayerByIdRequest {
+  string gpid = 1;
+}
+
+message GetPlayerByIdResponse {
+  .com.axlebolt.bolt.Player player = 1;
+}
+
+message GetOnlineStatusRequest {
+  string gpid = 1;
+}
+
+message GetOnlineStatusResponse {
+  .com.axlebolt.bolt.OnlineStatus onlineStatus = 1;
+}
+
+message SetPlayerNameRequest {
+  string newName = 1;
+}
+
+message SetPlayerNameResponse {
+}
+
+message SetAndGetPlayerNameRequest {
+  string newName = 1;
+}
+
+message SetAndGetPlayerNameResponse {
+  string newName = 1;
+}
+
+message SetDefaultAvatarRequest {
+  string avatarId = 1;
+}
+
+message SetDefaultAvatarResponse {
+}
+
+message SetPlayerAvatarRequest {
+  bytes avatar = 1;
+}
+
+message SetPlayerAvatarResponse {
+  string avatarId = 1;
+}
+
+message SetPlayerFirebaseTokenRequest {
+  string token = 1;
+}
+
+message SetPlayerFirebaseTokenResponse {
+}
+
+message GetPlayerSettingsRequest {
+}
+
+message GetPlayerSettingsResponse {
+  .com.axlebolt.bolt.PlayerSettings settings = 1;
+}
+
+message SetPlayerSettingsRequest {
+  .com.axlebolt.bolt.PlayerSettings settings = 1;
+}
+
+message SetPlayerSettingsResponse {
+}
+
+message SetOnlineStatusRequest {
+}
+
+message SetOnlineStatusResponse {
+}
+
+message SetAwayStatusRequest {
+}
+
+message SetAwayStatusResponse {
+}
+
+message BanMeRequest {
+  int32 code = 1;
+  string description = 2;
+}
+
+message BanMeResponse {
+}
+
+message DeleteAccountByPermissionRequest {
+}
+
+message DeleteAccountByPermissionResponse {
+}
+
+message GetPlayersBansRequest {
+  repeated string gpid = 1;
+}
+
+message GetPlayersBansResponse {
+  repeated .com.axlebolt.bolt.GetPlayerBanResponse playerResponses = 1;
+}
+
+message GetPlayerBanResponse {
+  string gpid = 1;
+  repeated .com.axlebolt.bolt.PlayerBan bans = 2;
+}
+
+message SetPlayerAttributesRequest {
+  message AttributeSetters {
+    map<string, .com.axlebolt.bolt.SetPlayerAttributesRequest.AttributeSetter> setters = 1;
+  }
+  message AttributeSetter {
+    oneof value {
+      int32 int = 1;
+      float float = 2;
+      string string = 3;
+      bool boolean = 4;
+    }
+  }
+  map<string, .com.axlebolt.bolt.SetPlayerAttributesRequest.AttributeSetters> attributes = 1;
+}
+
+message SetPlayerAttributesResponse {
+}

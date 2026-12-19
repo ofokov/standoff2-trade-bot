@@ -1,0 +1,151 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "inventory_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message CurrentChallenge {
+  string gameEventChallengeId = 1;
+  string code = 2;
+  int32 keyItemDefinitionId = 3;
+  .com.axlebolt.bolt.LocalizedTitle localizedTitle = 4;
+  string action = 5;
+  .com.axlebolt.bolt.DayRange dayRange = 6;
+  string type = 7;
+  int32 eventPoints = 8;
+  int32 targetPoints = 9;
+  int32 currentPoints = 10;
+  .com.axlebolt.bolt.RewardInfo reward = 11;
+  bool completed = 12;
+  string gameEventId = 13;
+  bool rewardsObtained = 14;
+  string gameEventChallengeProgressId = 15;
+  bool progressRequiresKeyItem = 16;
+}
+
+message ChallengeDefinition {
+  string gameEventChallengeId = 1;
+  string gameEventId = 2;
+  string code = 3;
+  int32 keyItemDefinitionId = 4;
+  .com.axlebolt.bolt.LocalizedTitle localizedTitle = 5;
+  string action = 6;
+  .com.axlebolt.bolt.DayRange dayRange = 7;
+  string type = 8;
+  int32 eventPoints = 9;
+  int32 targetPoints = 10;
+  .com.axlebolt.bolt.RewardInfo reward = 11;
+  bool progressRequiresKeyItem = 12;
+}
+
+message ChallengeProgress {
+  string id = 1;
+  int32 points = 2;
+  bool completed = 3;
+  bool rewardsObtained = 4;
+  string gameEventChallengeProgressId = 5;
+}
+
+message GetCurrentChallengesRequest {
+  string gameEventId = 1;
+  bool completed = 2;
+}
+
+message GetCurrentChallengesResponse {
+  repeated .com.axlebolt.bolt.CurrentChallenge challenges = 1;
+}
+
+message GetAllChallengesRequest {
+  string gameEventId = 1;
+}
+
+message GetAllChallengesResponse {
+  repeated .com.axlebolt.bolt.CurrentChallenge challenges = 1;
+}
+
+message ProgressChallengeRequest {
+  string gameEventChallengeId = 1;
+  int32 points = 2;
+  string gameEventChallengeProgressId = 3;
+}
+
+message ProgressChallengeResponse {
+  bool completed = 1;
+  int32 challengePoints = 2;
+  .com.axlebolt.bolt.GivenReward challengeReward = 3;
+  int32 eventPoints = 4;
+  map<string, int32> eventGamePassLevels = 5;
+  .com.axlebolt.bolt.GivenReward eventReward = 6;
+  bool rewardsObtained = 7;
+}
+
+message SaveChallengeDefinition2Request {
+  string code = 1;
+  string action = 2;
+  int32 targetPoints = 3;
+}
+
+message SaveChallengeDefinition2Response {
+}
+
+message ProgressChallengeByServerRequest {
+  string gameEventChallengeId = 1;
+  int32 points = 2;
+  string gpid = 3;
+  string gameEventChallengeProgressId = 4;
+}
+
+message ProgressChallengeByServerResponse {
+  bool completed = 1;
+  int32 challengePoints = 2;
+  .com.axlebolt.bolt.GivenReward challengeReward = 3;
+  int32 eventPoints = 4;
+  map<string, int32> eventGamePassLevels = 5;
+  .com.axlebolt.bolt.GivenReward eventReward = 6;
+}
+
+message ProgressChallengesByServerResult {
+  string gpid = 1;
+  bool success = 2;
+  .com.axlebolt.bolt.ProgressChallengeByServerResponse result = 3;
+  string gameEventChallengeId = 4;
+  string gameEventChallengeProgressId = 5;
+  string gameEventId = 6;
+}
+
+message ProgressChallengesByServerRequest {
+  repeated .com.axlebolt.bolt.ProgressChallengeByServerRequest requests = 1;
+}
+
+message ProgressChallengesByServerResponse {
+  repeated .com.axlebolt.bolt.ProgressChallengesByServerResult results = 1;
+}
+
+message ProgressChallengesByServerIncRequest {
+  repeated .com.axlebolt.bolt.ProgressChallengeByServerRequest requests = 1;
+}
+
+message ProgressChallengesByServerIncResponse {
+  repeated .com.axlebolt.bolt.ProgressChallengesByServerResult results = 1;
+}
+
+message OnProgressChallengeEvent {
+  string gameEventChallengeId = 1;
+  bool challengeCompleted = 2;
+  int32 challengePoints = 3;
+  .com.axlebolt.bolt.GivenReward challengeReward = 4;
+  string gameEventId = 5;
+  int32 eventPoints = 6;
+  map<string, int32> eventLevels = 7;
+  .com.axlebolt.bolt.GivenReward eventReward = 8;
+  map<string, .com.axlebolt.bolt.ListOfLevelsToClaimReward> levelsToClaimReward = 9;
+  bool challengeRewardsObtained = 10;
+  string gameEventChallengeProgressId = 11;
+}
+
+message ListOfLevelsToClaimReward {
+  repeated int32 levels = 1;
+}

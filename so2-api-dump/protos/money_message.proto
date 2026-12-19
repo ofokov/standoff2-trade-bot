@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message Money {
+  string currency_code = 1;
+  int64 units = 2;
+  int32 nanos = 3;
+}

@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message ServerHandshake {
+  string gameId = 1;
+  string apiKey = 2;
+  string version = 3;
+}
+
+message ServerHandshakeResponse {
+}
+
+message ServerLogoutRequest {
+}
+
+message ServerLogoutResponse {
+}

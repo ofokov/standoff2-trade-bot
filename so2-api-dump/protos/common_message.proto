@@ -1,0 +1,231 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum Comparison {
+  EQUAL_TO_OR_LESS_THAN = 0;
+  LESS_THAN = 1;
+  EQUAL = 2;
+  GREATER_THAN = 3;
+  EQUAL_TO_OR_GREATER_THAN = 4;
+  NOT_EQUAL = 5;
+  START_WITH = 6;
+  IN = 7;
+  IN_OR_NULL = 8;
+}
+
+enum Platform {
+  Unknown = 0;
+  Android = 1;
+  IOS = 2;
+}
+
+enum Store {
+  GooglePlay = 0;
+  AppStore = 1;
+  AppGallery = 2;
+  Amazon = 3;
+  Dev = 4;
+  Yoo = 5;
+  GetApps = 6;
+  Oct = 7;
+}
+
+enum PropertyType {
+  INT = 0;
+  FLOAT = 1;
+  STRING = 2;
+  BOOLEAN = 3;
+  LONG = 4;
+  ITEM_ID = 5;
+  RESOURCE_URL = 6;
+  JSON = 7;
+  RANDOM_UNIFORM = 8;
+  DATE = 9;
+  COUNTER_VALUE = 10;
+}
+
+enum SettingType {
+  String = 0;
+  Integer = 1;
+  Float = 2;
+  Bool = 3;
+  Long = 4;
+}
+
+message Banned {
+  bool banned = 1;
+  int64 untilDate = 2;
+}
+
+message Property {
+  string name = 1;
+  .com.axlebolt.bolt.PropertyType type = 2;
+  oneof value {
+    int32 intValue = 3;
+    float floatValue = 4;
+    int64 longValue = 5;
+    string stringValue = 6;
+    bool booleanValue = 7;
+  }
+}
+
+message BoltSetting {
+  string key = 1;
+  .com.axlebolt.bolt.SettingType type = 2;
+  oneof value {
+    string stringValue = 3;
+    int32 intValue = 4;
+    float floatValue = 5;
+    bool booleanValue = 6;
+    int64 longValue = 7;
+  }
+}
+
+message Dictionary {
+  map<string, string> content = 1;
+}
+
+message Page {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message Offset {
+  int32 offset = 1;
+  int32 length = 2;
+}
+
+message ContinuationToken {
+  int32 length = 1;
+  string token = 2;
+}
+
+message Range {
+  int32 from = 1;
+  int32 to = 2;
+}
+
+message Filter {
+  string name = 1;
+  .com.axlebolt.bolt.Comparison comparison = 5;
+  oneof value {
+    int32 intValue = 2;
+    float floatValue = 3;
+    string stringValue = 4;
+    .com.axlebolt.bolt.Strings strings = 6;
+  }
+}
+
+message Strings {
+  repeated string value = 1;
+}
+
+message AvatarBinary {
+  string id = 1;
+  bytes avatar = 2;
+}
+
+message UserConfigBinary {
+  bytes config = 1;
+}
+
+message GameServer {
+  string id = 1;
+  string ip = 2;
+  int32 port = 3;
+}
+
+message PhotonGame {
+  string region = 1;
+  string roomId = 2;
+  string appVersion = 3;
+  map<string, string> customProperties = 4;
+}
+
+message LocalizedTitle {
+  string name = 1;
+  string description = 2;
+  string resourceUrl = 3;
+}
+
+message DayRange {
+  int32 from = 1;
+  int32 to = 2;
+}
+
+message DateRange {
+  optional int64 from = 1;
+  optional int64 to = 2;
+}
+
+message GetAvatarsRequest {
+  repeated string avatarIds = 1;
+}
+
+message GetAvatarsResponse {
+  repeated .com.axlebolt.bolt.AvatarBinary avatarBinaries = 1;
+}
+
+message SubscribeRequest {
+  string topic = 1;
+}
+
+message SubscribeResponse {
+}
+
+message UnsubscribeRequest {
+  string topic = 1;
+}
+
+message UnsubscribeResponse {
+}
+
+message SetPhotonGameRequest {
+  string gpid = 1;
+  .com.axlebolt.bolt.PhotonGame photonGame = 2;
+}
+
+message SetPhotonGameResponse {
+}
+
+message BanGamePlayerRequest {
+  string gpid = 1;
+  int32 code = 2;
+  string tag = 5;
+  string description = 6;
+}
+
+message BanGamePlayerCustomRequest {
+  string gpid = 1;
+  int32 code = 2;
+  string message = 3 [deprecated = true];
+  int64 until = 4;
+  string tag = 5;
+  string description = 6;
+}
+
+message BanGamePlayerResponse {
+}
+
+message CheckBanGamePlayerRequest {
+  repeated string gpid = 1;
+}
+
+message CheckBanResult {
+  string gpid = 1;
+  int32 code = 2;
+  int32 scope = 3;
+}
+
+message CheckBanGamePlayerResponse {
+  repeated .com.axlebolt.bolt.CheckBanResult ban = 1;
+}
+
+message EnvironmentInfo {
+  int32 version = 1;
+  bytes environment = 2;
+}

@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message GameSetting {
+  string key = 1;
+  string value = 2;
+  int32 intValue = 3;
+  float floatValue = 4;
+  bool boolValue = 5;
+  .com.axlebolt.bolt.SettingType type = 6;
+  int64 longValue = 7;
+}
+
+message GetGameSettingsRequest {
+}
+
+message GetGameSettingsResponse {
+  repeated .com.axlebolt.bolt.GameSetting gameSettings = 1;
+}
+
+message GetGameSettingsEncryptedRequest {
+  bytes checksum = 1;
+}
+
+message GetGameSettingsEncryptedResponse {
+  repeated .com.axlebolt.bolt.GameSetting gameSettings = 1;
+  bool settingsExist = 2;
+}

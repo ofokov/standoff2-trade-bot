@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "clan_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message SendClanChatMessageRequest {
+  string message = 1;
+}
+
+message SendClanChatMessageResponse {
+}
+
+message GetClanMessagesRequest {
+  int32 from = 1;
+  int32 count = 2;
+}
+
+message GetClanMessagesResponse {
+  repeated .com.axlebolt.bolt.ClanUserMessage clanUserMessage = 1;
+}
+
+message GetClanChatMessagesRequest {
+  int32 from = 1;
+  int32 count = 2;
+}
+
+message GetClanChatMessagesResponse {
+  repeated .com.axlebolt.bolt.ClanUserMessage clanUserMessage = 1;
+}
+
+message GetClanLogMessagesRequest {
+  int32 from = 1;
+  int32 count = 2;
+}
+
+message GetClanLogMessagesResponse {
+  repeated .com.axlebolt.bolt.ClanUserMessage clanUserMessage = 1;
+}
+
+message ReadClanChatMessagesRequest {
+}
+
+message ReadClanChatMessagesResponse {
+}
+
+message ReadClanLogMessagesRequest {
+}
+
+message ReadClanLogMessagesResponse {
+}
+
+message GetUnreadChatMessagesCountRequest {
+}
+
+message GetUnreadChatMessagesCountResponse {
+  int32 count = 1;
+}
+
+message GetUnreadLogMessagesCountRequest {
+}
+
+message GetUnreadLogMessagesCountResponse {
+  int32 count = 1;
+}

@@ -1,0 +1,126 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt.stats;
+
+import "stats_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message PlayerStat {
+  string name = 1;
+  int32 intValue = 2;
+  float floatValue = 3;
+  float window = 4;
+  .com.axlebolt.bolt.stats.StatDefType type = 5;
+  int64 longValue = 6;
+}
+
+message Stats {
+  repeated .com.axlebolt.bolt.stats.PlayerStat stat = 1;
+  string seasonId = 3;
+  int64 updatedDate = 4;
+}
+
+message PlayerStats {
+  string gpid = 1;
+  .com.axlebolt.bolt.stats.Stats stats = 2;
+}
+
+message StorePlayerStats {
+  string gpid = 1;
+  repeated .com.axlebolt.bolt.stats.StorePlayerStat stats = 2;
+  repeated .com.axlebolt.bolt.stats.StorePlayerStat statsDelta = 3;
+  string seasonId = 4;
+}
+
+message StorePlayerStat {
+  string name = 1;
+  int32 storeInt = 2;
+  float storeFloat = 3;
+  int64 storeLong = 4;
+}
+
+message GetStatsRequest {
+  string gpid = 1;
+  repeated string statNames = 2;
+}
+
+message GetStatsResponse {
+  .com.axlebolt.bolt.stats.Stats stats = 1;
+}
+
+message GetPlayersStatsRequest {
+  repeated string gpids = 1;
+  repeated string statNames = 2;
+  bool addLeaderboardStats = 3;
+}
+
+message GetPlayersStatsResponse {
+  repeated .com.axlebolt.bolt.stats.PlayerStats playersStats = 1;
+}
+
+message StoreStatsRequest {
+  repeated .com.axlebolt.bolt.stats.StorePlayerStats stats = 1;
+}
+
+message StoreStatsResponse {
+}
+
+message ResetStatsRequest {
+}
+
+message ResetStatsResponse {
+}
+
+message GetGlobalStatsRequest {
+  int32 historicDays = 1;
+}
+
+message GetGlobalStatsResponse {
+  repeated .com.axlebolt.bolt.stats.PlayerStat playerStats = 1;
+}
+
+message GetCurrentStatsRequest {
+  bool addLeaderboardStats = 1;
+}
+
+message GetCurrentStatsResponse {
+  .com.axlebolt.bolt.stats.Stats stats = 1;
+}
+
+message GetPlayerStatsRequest {
+  string gpid = 1;
+  repeated string statNames = 2;
+  bool addLeaderboardStats = 3;
+}
+
+message GetPlayerStatsResponse {
+  .com.axlebolt.bolt.stats.PlayerStats playerStats = 1;
+}
+
+message StorePlayerStatsRequest {
+  .com.axlebolt.bolt.stats.StorePlayerStats storePlayerStats = 1;
+}
+
+message StorePlayerStatsResponse {
+  string gpid = 1;
+  int64 updatedDate = 2;
+}
+
+message StorePlayersStatsRequest {
+  repeated .com.axlebolt.bolt.stats.StorePlayerStats storePlayersStats = 1;
+}
+
+message StorePlayersStatsResponse {
+  repeated .com.axlebolt.bolt.stats.StorePlayerStatsResponse storePlayerStatsResponse = 1;
+}
+
+message OnStatsUpdatedEvent {
+  repeated .com.axlebolt.bolt.stats.PlayerStat updatedStats = 1;
+  int64 updatedDate = 2;
+}
+
+message OnStatsUpdatedQueueEvent {
+  repeated .com.axlebolt.bolt.stats.PlayerStat updatedStats = 1;
+  int64 updatedDate = 2;
+}

@@ -1,0 +1,193 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "player_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum RelationshipStatus {
+  None = 0;
+  Blocked = 1;
+  Initiator = 2;
+  Friend = 3;
+  Recipient = 4;
+  Ignored = 5;
+}
+
+enum MessageStatus {
+  Sent = 0;
+  Received = 1;
+  Read = 2;
+  SentFailed = 3;
+}
+
+message PlayerFriend {
+  .com.axlebolt.bolt.Player player = 1;
+  .com.axlebolt.bolt.RelationshipStatus relationshipStatus = 2;
+  int64 lastRelationshipUpdate = 3;
+  string msg = 4;
+}
+
+message GetPlayerFriendsRequest {
+  repeated .com.axlebolt.bolt.RelationshipStatus relationshipStatuses = 1;
+  int32 page = 2;
+  int32 size = 3;
+}
+
+message GetPlayerFriendsResponse {
+  repeated .com.axlebolt.bolt.PlayerFriend playerFriends = 1;
+}
+
+message GetPlayerFriendsCountRequest {
+  repeated .com.axlebolt.bolt.RelationshipStatus relationshipStatuses = 1;
+}
+
+message GetPlayerFriendsCountResponse {
+  int64 count = 1;
+}
+
+message GetPlayerFriendsIdsRequest {
+  repeated .com.axlebolt.bolt.RelationshipStatus relationshipStatuses = 1;
+}
+
+message GetPlayerFriendsIdsResponse {
+  repeated string friendGpids = 1;
+}
+
+message GetPlayerFriendByIdRequest {
+  string gpid = 1;
+}
+
+message GetPlayerFriendByIdResponse {
+  .com.axlebolt.bolt.PlayerFriend playerFriend = 1;
+}
+
+message GetPlayerFriendByUidRequest {
+  string uid = 1;
+}
+
+message GetPlayerFriendByUidResponse {
+  .com.axlebolt.bolt.PlayerFriend playerFriend = 1;
+}
+
+message SearchPlayersRequest {
+  string value = 1;
+  int32 page = 2;
+  int32 size = 3;
+}
+
+message SearchPlayersResponse {
+  repeated .com.axlebolt.bolt.PlayerFriend playerFriends = 1;
+}
+
+message GetPlayersCountRequest {
+  string value = 1;
+}
+
+message GetPlayersCountResponse {
+  int64 count = 1;
+}
+
+message SendFriendRequestRequest {
+  string friendGpid = 1;
+  string msg = 2;
+}
+
+message SendFriendRequestResponse {
+  .com.axlebolt.bolt.RelationshipStatus relationshipStatus = 1;
+}
+
+message RevokeFriendRequestRequest {
+  string friendGpid = 1;
+}
+
+message RevokeFriendRequestResponse {
+  .com.axlebolt.bolt.RelationshipStatus relationshipStatus = 1;
+}
+
+message RevokeAllFriendRequestsRequest {
+}
+
+message RevokeAllFriendRequestsResponse {
+}
+
+message AcceptFriendRequestRequest {
+  string friendGpid = 1;
+}
+
+message AcceptFriendRequestResponse {
+  .com.axlebolt.bolt.RelationshipStatus relationshipStatus = 1 [deprecated = true];
+  .com.axlebolt.bolt.PlayerFriend playerFriend = 2;
+}
+
+message IgnoreFriendRequestRequest {
+  string friendGpid = 1;
+}
+
+message IgnoreFriendRequestResponse {
+  .com.axlebolt.bolt.RelationshipStatus relationshipStatus = 1;
+}
+
+message IgnoreAllFriendRequestsRequest {
+}
+
+message IgnoreAllFriendRequestsResponse {
+}
+
+message BlockFriendRequest {
+  string friendGpid = 1;
+}
+
+message BlockFriendResponse {
+  .com.axlebolt.bolt.RelationshipStatus relationshipStatus = 1;
+}
+
+message UnblockFriendRequest {
+  string friendGpid = 1;
+}
+
+message UnblockFriendResponse {
+  .com.axlebolt.bolt.RelationshipStatus relationshipStatus = 1;
+}
+
+message RemoveFriendRequest {
+  string friendGpid = 1;
+}
+
+message RemoveFriendResponse {
+  .com.axlebolt.bolt.RelationshipStatus relationshipStatus = 1;
+}
+
+message OnFriendNameChangedEvent {
+  string friendGpid = 1;
+  string newName = 2;
+}
+
+message OnPlayerStatusChangedEvent {
+  string friendGpid = 1;
+  .com.axlebolt.bolt.PlayerStatus newStatus = 2;
+}
+
+message OnNewFriendshipRequestEvent {
+  .com.axlebolt.bolt.PlayerFriend friend = 1;
+  string msg = 2;
+}
+
+message OnRevokeFriendshipRequestEvent {
+  string friendGpid = 1;
+}
+
+message OnFriendAddedEvent {
+  .com.axlebolt.bolt.PlayerFriend friend = 1;
+}
+
+message OnFriendRemovedEvent {
+  string friendGpid = 1 [deprecated = true];
+  .com.axlebolt.bolt.PlayerFriend friend = 2;
+}
+
+message OnFriendAvatarChangedEvent {
+  string friendGpid = 1;
+  string avatarId = 2;
+}

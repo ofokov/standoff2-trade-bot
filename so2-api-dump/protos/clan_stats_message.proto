@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt.stats;
+
+import "stats_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message ClanStat {
+  .com.axlebolt.bolt.stats.StatDefType type = 1;
+  int32 intValue = 2;
+  float floatValue = 3;
+  int64 longValue = 4;
+  string statId = 5;
+}
+
+message ClanMemberStat {
+  string statId = 1;
+  .com.axlebolt.bolt.stats.StatDefType type = 2;
+  int32 intValue = 3;
+  float floatValue = 4;
+  int64 longValue = 5;
+}
+
+message ClanStats {
+  string clanId = 1;
+  repeated .com.axlebolt.bolt.stats.ClanStat stats = 2;
+  string seasonId = 3;
+}
+
+message ClanMemberStats {
+  string gpid = 1;
+  repeated .com.axlebolt.bolt.stats.ClanMemberStat stats = 2;
+  int64 version = 3;
+}
+
+message ClanStatsMap {
+  map<string, .com.axlebolt.bolt.stats.ClanStat> stats = 1;
+}
+
+message GetCurrentClanStatsRequest {
+  bool addLeaderboardStats = 1;
+}
+
+message GetCurrentClanStatsResponse {
+  string clanId = 1 [deprecated = true];
+  .com.axlebolt.bolt.stats.ClanStatsMap stats = 2 [deprecated = true];
+  .com.axlebolt.bolt.stats.ClanStats clanStats = 3;
+  repeated .com.axlebolt.bolt.stats.ClanMemberStats clanMemberStats = 4;
+}
+
+message GetClanStatsRequest {
+  string clanId = 1;
+  bool addLeaderboardStats = 2;
+}
+
+message GetClanStatsResponse {
+  string clanId = 1 [deprecated = true];
+  .com.axlebolt.bolt.stats.ClanStatsMap stats = 2 [deprecated = true];
+  .com.axlebolt.bolt.stats.ClanStats clanStats = 3;
+  repeated .com.axlebolt.bolt.stats.ClanMemberStats clanMemberStats = 4;
+}
+
+message OnClanStatsUpdatedEvent {
+  .com.axlebolt.bolt.stats.ClanStats clanStats = 1;
+  repeated .com.axlebolt.bolt.stats.ClanMemberStats clanMemberStats = 2;
+}

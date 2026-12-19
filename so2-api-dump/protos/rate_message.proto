@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "inventory_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message RateContext {
+  string id = 1;
+  string data = 2;
+}
+
+message GetLastRateGameRequest {
+}
+
+message GetLastRateGameResponse {
+  int32 rate = 1;
+  string message = 2;
+  string internalData = 3;
+  string context = 4;
+  int64 timestampAskLater = 5;
+  bool dontAskLater = 6;
+  int64 timestamp = 7;
+  repeated .com.axlebolt.bolt.RateContext rateContexts = 8;
+  .com.axlebolt.bolt.RewardInfo reward = 9;
+}
+
+message RateGameRequest {
+  int32 rate = 1;
+  string message = 2;
+  string internalData = 3;
+  string context = 4;
+}
+
+message RateGameResponse {
+  int32 rate = 1;
+  string message = 2;
+  string internalData = 3;
+  string context = 4;
+  int64 timestamp = 5;
+  .com.axlebolt.bolt.GivenReward reward = 6;
+}
+
+message AskLaterRequest {
+  int64 timestampAskLater = 1;
+  string internalData = 2;
+  string context = 3;
+}
+
+message AskLaterResponse {
+  int64 timestampAskLater = 1;
+  string internalData = 2;
+  string context = 3;
+  int64 timestamp = 4;
+}
+
+message DontAskLaterRequest {
+  string internalData = 1;
+  string context = 2;
+}
+
+message DontAskLaterResponse {
+  bool dontAskLater = 1;
+  string internalData = 2;
+  string context = 3;
+  int64 timestamp = 4;
+}

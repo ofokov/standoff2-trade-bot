@@ -1,0 +1,121 @@
+syntax = "proto3";
+
+package standoff.rpc.support;
+
+option java_package = "com.axlebolt.rpc.protobuf";
+option csharp_namespace = "Axlebolt.RpcSupport.Protobuf";
+
+message CompressedInstance {
+  uint32 uncompressedLength = 1;
+  bytes payload = 2;
+}
+
+message RpcRequest {
+  string id = 1;
+  string serviceName = 2;
+  string methodName = 3;
+  repeated .standoff.rpc.support.BinaryValue params = 4;
+  uint32 methodId = 5;
+  .standoff.rpc.support.CompressedInstance compressedInstance = 6;
+}
+
+message ResponseMessage {
+  .standoff.rpc.support.RpcResponse rpcResponse = 1;
+  .standoff.rpc.support.EventResponse eventResponse = 2;
+  .standoff.rpc.support.CompressedInstance compressedInstance = 3;
+}
+
+message QueuedMessage {
+  .standoff.rpc.support.ResponseMessage message = 1;
+  string boltId = 2;
+  int64 timestamp = 3;
+  repeated string userId = 4;
+  string topic = 5;
+  bool important = 6;
+  string gameId = 7;
+}
+
+message RpcResponse {
+  string id = 1;
+  .standoff.rpc.support.Exception exception = 2;
+  .standoff.rpc.support.BinaryValue return = 3;
+}
+
+message Exception {
+  int64 id = 1;
+  int32 code = 2;
+  map<string, string> params = 3;
+}
+
+message EventResponse {
+  string listenerName = 1;
+  string eventName = 2;
+  repeated .standoff.rpc.support.BinaryValue params = 3;
+  uint32 eventId = 4;
+}
+
+message BinaryValue {
+  bool isNull = 1;
+  repeated bytes array = 2;
+  bytes one = 3;
+}
+
+message String {
+  string value = 1;
+}
+
+message StringArray {
+  repeated string value = 1;
+}
+
+message Integer {
+  int32 value = 1;
+}
+
+message IntegerArray {
+  repeated int32 value = 1;
+}
+
+message Long {
+  int64 value = 1;
+}
+
+message LongArray {
+  repeated int64 value = 1;
+}
+
+message Double {
+  double value = 1;
+}
+
+message DoubleArray {
+  repeated double value = 1;
+}
+
+message Float {
+  float value = 1;
+}
+
+message FloatArray {
+  repeated float value = 1;
+}
+
+message Boolean {
+  bool value = 1;
+}
+
+message BooleanArray {
+  repeated bool value = 1;
+}
+
+message Byte {
+  bytes value = 1;
+}
+
+message ByteArray {
+  bytes value = 1;
+}
+
+message Enum {
+  int32 value = 1;
+}

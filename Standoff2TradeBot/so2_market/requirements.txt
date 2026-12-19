@@ -1,0 +1,3 @@
+# Единственная зависимость — рантайм protobuf.
+# protoc НЕ требуется: классы грузятся из so2-api-dump/descriptors.pb.
+protobuf>=4.21,<5

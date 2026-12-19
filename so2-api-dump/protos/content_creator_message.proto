@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message Creator {
+  string code = 1;
+  string nickName = 2;
+  int64 until = 3;
+}
+
+message FindCreatorRequest {
+  string code = 1;
+}
+
+message FindCreatorResponse {
+  .com.axlebolt.bolt.Creator creator = 1;
+}
+
+message GetSubscribedCreatorRequest {
+}
+
+message GetSubscribedCreatorResponse {
+  .com.axlebolt.bolt.Creator creator = 1;
+}
+
+message SubscribeCreatorRequest {
+  string code = 1;
+}
+
+message SubscribeCreatorResponse {
+  .com.axlebolt.bolt.Creator creator = 1;
+}
+
+message UnsubscribeCreatorRequest {
+}
+
+message UnsubscribeCreatorResponse {
+}

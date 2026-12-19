@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum ScriptExecutionState {
+  SCRIPT_EXECUTION_STATE_UNSPECIFIED = 0;
+  SCRIPT_EXECUTION_STATE_CREATED = 1;
+  SCRIPT_EXECUTION_STATE_RUNNING = 2;
+  SCRIPT_EXECUTION_STATE_FINISHED = 3;
+  SCRIPT_EXECUTION_STATE_FAILED = 4;
+  SCRIPT_EXECUTION_STATE_TIMED_OUT = 5;
+}
+
+message RunScriptRequest {
+  string scriptName = 1;
+  optional string request_id = 2;
+  optional .com.axlebolt.bolt.ScriptJsonObject requestData = 3;
+}
+
+message RunScriptResponse {
+  .com.axlebolt.bolt.ScriptExecutionResult result = 1;
+}
+
+message GetScriptExecutionRequest {
+  string id = 1;
+}
+
+message GetScriptExecutionResponse {
+  .com.axlebolt.bolt.ScriptExecutionResult result = 1;
+}
+
+message ScriptJsonObject {
+  map<string, .com.axlebolt.bolt.ScriptJsonValue> fields = 1;
+}
+
+message ScriptJsonValue {
+  oneof value {
+    double double_value = 1;
+    int64 int_value = 2;
+    bool bool_value = 3;
+    string string_value = 4;
+    .com.axlebolt.bolt.ScriptJsonObject object_value = 5;
+    .com.axlebolt.bolt.ScriptJsonList list_value = 6;
+  }
+}
+
+message ScriptJsonList {
+  repeated .com.axlebolt.bolt.ScriptJsonValue values = 1;
+}
+
+message ScriptExecutionResult {
+  .com.axlebolt.bolt.ScriptExecutionState state = 1;
+  optional int32 responseStatus = 2;
+  optional .com.axlebolt.bolt.ScriptJsonObject response = 3;
+}
+
+message OnCustomPlayerEvent {
+  string name = 1;
+  .com.axlebolt.bolt.ScriptJsonObject data = 2;
+}

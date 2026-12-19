@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message DlcResponse {
+  repeated .com.axlebolt.bolt.Dlc dlcs = 1;
+  repeated string cdnUrls = 2;
+  bool dlcExist = 3;
+}
+
+message Dlc {
+  string key = 1;
+  string name = 2;
+  repeated .com.axlebolt.bolt.Property properties = 3;
+  repeated .com.axlebolt.bolt.DlcFile files = 4;
+}
+
+message DlcFile {
+  repeated string resourceUrls = 1 [deprecated = true];
+  uint64 fileSizeInBytes = 2;
+  string signature = 3;
+  repeated .com.axlebolt.bolt.Property properties = 4;
+  string fileName = 5;
+}
+
+message ReleasedDlcRequest {
+  string version = 1;
+  string gameUid = 2;
+  .com.axlebolt.bolt.Platform platform = 3;
+  bytes checksum = 4;
+}
+
+message PreviewDlcRequest {
+}

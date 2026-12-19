@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt.stats;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum StatDefType {
+  INT = 0;
+  FLOAT = 1;
+  LONG = 3;
+}

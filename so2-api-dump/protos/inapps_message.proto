@@ -1,0 +1,120 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "inventory_message.proto";
+import "money_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum PurchaseStatus {
+  UnknownStatus = 0;
+  Purchased = 1;
+  Canceled = 2;
+  Refunded = 3;
+  Pending = 4;
+  RefundPending = 5;
+}
+
+message InApp {
+  string orderId = 1;
+  .com.axlebolt.bolt.Store store = 2;
+  repeated .com.axlebolt.bolt.InAppProduct products = 3;
+  .com.axlebolt.bolt.PurchaseStatus purchaseStatus = 4;
+  int64 purchaseDate = 5;
+  int64 refundDate = 6;
+  int64 created = 7;
+}
+
+message InAppProduct {
+}
+
+message ProductInfo {
+  string productId = 1;
+  .com.axlebolt.bolt.Money price = 2;
+  string country = 3;
+}
+
+message GoogleBuyInappRequest {
+  string json = 1;
+  string signature = 2;
+}
+
+message GoogleBuyInappResponse {
+  .com.axlebolt.bolt.PlayerInventory reward = 1 [deprecated = true];
+}
+
+message AppStoreBuyInappRequest {
+  string base64 = 1;
+  .com.axlebolt.bolt.Money price = 2;
+  repeated .com.axlebolt.bolt.ProductInfo productInfos = 3 [deprecated = true];
+}
+
+message AppStoreBuyInappResponse {
+  .com.axlebolt.bolt.PlayerInventory reward = 1 [deprecated = true];
+}
+
+message AppGalleryBuyInappRequest {
+  string productId = 1;
+  string purchaseToken = 2;
+}
+
+message AppGalleryBuyInappResponse {
+  .com.axlebolt.bolt.GivenReward reward = 1 [deprecated = true];
+}
+
+message OctCreateInappPreOrderRequest {
+  string productId = 1;
+}
+
+message OctCreateInappPreOrderResponse {
+  string orderId = 1;
+  string sOrderId = 2;
+}
+
+message GetAppsBuyInappRequest {
+  string productId = 1;
+  string purchaseToken = 2;
+  .com.axlebolt.bolt.Money price = 3;
+}
+
+message GetAppsBuyInappResponse {
+  .com.axlebolt.bolt.GivenReward reward = 1 [deprecated = true];
+}
+
+message GetInappsRequest {
+}
+
+message GetInappsResponse {
+  repeated .com.axlebolt.bolt.InApp inApps = 1;
+}
+
+message OnInAppEvent {
+  .com.axlebolt.bolt.GivenReward reward = 1;
+  .com.axlebolt.bolt.Store store = 2;
+}
+
+message GetPlayersInAppPurchasesByServerFilters {
+  optional int64 minDate = 1;
+}
+
+message GetPlayersInAppPurchasesByServerRequest {
+  repeated string gpids = 1;
+  .com.axlebolt.bolt.GetPlayersInAppPurchasesByServerFilters filters = 2;
+}
+
+message PlayerInAppPurchaseByServer {
+  .com.axlebolt.bolt.PurchaseStatus status = 1;
+  float price = 2;
+  int64 purchaseDate = 3;
+}
+
+message GetPlayersInAppPurchasesByServerResult {
+  string gpid = 1;
+  repeated .com.axlebolt.bolt.PlayerInAppPurchaseByServer purchases = 2;
+}
+
+message GetPlayersInAppPurchasesByServerResponse {
+  repeated .com.axlebolt.bolt.GetPlayersInAppPurchasesByServerResult results = 2;
+}

@@ -1,0 +1,174 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "groups_message.proto";
+import "friends_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message ChatUser {
+  .com.axlebolt.bolt.PlayerFriend player = 1;
+  .com.axlebolt.bolt.Group group = 2;
+  string message = 3;
+  int64 timestamp = 4;
+  int32 unreadMsgsCount = 5;
+}
+
+message ChatUserLite {
+  string friendGpid = 1;
+  string groupId = 2;
+  string message = 3;
+  int64 timestamp = 4;
+  int32 unreadMsgsCount = 5;
+}
+
+message UserMessage {
+  string senderGpid = 1;
+  string message = 2;
+  int64 timestamp = 3;
+  bool isRead = 4;
+}
+
+message GlobalChatUserMessage {
+  string message = 1;
+  string senderGpid = 2;
+  int64 timestamp = 3;
+}
+
+message GetChatUsersLiteRequest {
+}
+
+message GetChatUsersLiteResponse {
+  repeated .com.axlebolt.bolt.ChatUserLite chatUsers = 1;
+}
+
+message GetChatUsersByPageRequest {
+  .com.axlebolt.bolt.Page page = 1;
+}
+
+message GetChatUsersByPageResponse {
+  repeated .com.axlebolt.bolt.ChatUser chatUsers = 1;
+}
+
+message GetChatUsersByOffsetRequest {
+  .com.axlebolt.bolt.Offset offset = 1;
+}
+
+message GetChatUsersByOffsetResponse {
+  repeated .com.axlebolt.bolt.ChatUser chatUsers = 1;
+}
+
+message GetUnreadChatUsersCountRequest {
+}
+
+message GetUnreadChatUsersCountResponse {
+  int32 count = 1;
+}
+
+message GetFriendMsgsByPageRequest {
+  string friendGpid = 1;
+  .com.axlebolt.bolt.Page page = 2;
+}
+
+message GetChatUserRequest {
+  string friendGpid = 1;
+}
+
+message GetChatUserResponse {
+  .com.axlebolt.bolt.ChatUser chatUser = 1;
+}
+
+message GetFriendMsgsByPageResponse {
+  repeated .com.axlebolt.bolt.UserMessage messages = 1;
+}
+
+message GetFriendMsgsByOffsetRequest {
+  string friendGpid = 1;
+  .com.axlebolt.bolt.Offset offset = 2;
+}
+
+message GetFriendMsgsByOffsetResponse {
+  repeated .com.axlebolt.bolt.UserMessage messages = 1;
+}
+
+message SendFriendMsgRequest {
+  string friendGpid = 1;
+  string msg = 2;
+}
+
+message SendFriendMsgResponse {
+  string msg = 1;
+}
+
+message ReadFriendMsgsRequest {
+  string friendGpid = 1;
+}
+
+message ReadFriendMsgsResponse {
+}
+
+message DeleteFriendMsgsRequest {
+  string friendGpid = 1;
+}
+
+message DeleteFriendMsgsResponse {
+}
+
+message GetGroupMsgsRequest {
+  string groupId = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+}
+
+message GetGroupMsgsResponse {
+  repeated .com.axlebolt.bolt.UserMessage messages = 1;
+}
+
+message SendGroupMsgRequest {
+  string groupId = 1;
+  string msg = 2;
+}
+
+message SendGroupMsgResponse {
+}
+
+message GetGlobalMsgsResponse {
+  repeated .com.axlebolt.bolt.UserMessage messages = 1;
+}
+
+message SendGlobalMsgRequest {
+  string topic = 1;
+  string message = 2;
+}
+
+message ReadGroupMsgsRequest {
+  string groupId = 1;
+}
+
+message ReadGroupMsgsResponse {
+}
+
+message DeleteGroupMsgsRequest {
+  string groupId = 1;
+}
+
+message DeleteGroupMsgsResponse {
+}
+
+message SendGlobalChatMessageRequest {
+  string topic = 1;
+  string message = 2;
+}
+
+message SendGlobalChatMessageResponse {
+}
+
+message OnIncomingGlobalChatMessageEvent {
+  .com.axlebolt.bolt.GlobalChatUserMessage message = 1;
+}
+
+message OnMsgFromFriendEvent {
+  .com.axlebolt.bolt.UserMessage message = 1;
+}

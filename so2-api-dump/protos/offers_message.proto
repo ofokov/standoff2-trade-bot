@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "currency_message.proto";
+import "inventory_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum OfferType {
+  INAPP_PURCHASE = 0;
+  STORE = 1;
+}
+
+message InAppOffer {
+  string productId = 1;
+  .com.axlebolt.bolt.RewardInfo reward = 2;
+}
+
+message StoreOffer {
+  string itemPackId = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencyAmounts = 2;
+  .com.axlebolt.bolt.RewardInfo reward = 3;
+}
+
+message SpecialOffer {
+  message SpecialOfferGlobalLimit {
+    int32 total = 1;
+    int32 remainder = 2;
+  }
+  string id = 1;
+  string title = 2;
+  string body = 3;
+  string resourceUrl = 4;
+  .com.axlebolt.bolt.OfferType type = 5;
+  .com.axlebolt.bolt.InAppOffer inappOffer = 6;
+  .com.axlebolt.bolt.StoreOffer storeOffer = 7;
+  int64 dateUntil = 8;
+  optional int32 offersCount = 9;
+  int64 dateSince = 10;
+  repeated .com.axlebolt.bolt.Property settings = 11;
+  string key = 12;
+  optional .com.axlebolt.bolt.SpecialOffer.SpecialOfferGlobalLimit globalLimit = 13;
+}
+
+message GetSpecialOffersRequest {
+}
+
+message GetSpecialOffersResponse {
+  repeated .com.axlebolt.bolt.SpecialOffer specialOffers = 1;
+}
+
+message AcceptSpecialOfferRequest {
+  string specialOfferTargetingId = 1;
+}
+
+message AcceptSpecialOfferResponse {
+}
+
+message OnOfferChangedEvent {
+  .com.axlebolt.bolt.SpecialOffer specialOffer = 1;
+}

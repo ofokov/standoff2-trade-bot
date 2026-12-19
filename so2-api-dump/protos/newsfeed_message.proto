@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message GetAllGameAnnouncementsRequest {
+}
+
+message GetAllGameAnnouncementsResponse {
+  repeated .com.axlebolt.bolt.GameAnnouncement announcements = 1;
+}
+
+message GameAnnouncement {
+  string id = 1;
+  string title = 2;
+  string body = 3;
+  string resourceUrl = 4;
+  int64 date = 5;
+  repeated .com.axlebolt.bolt.ExternalLink links = 6;
+  repeated string tags = 7;
+  bool pinned = 8;
+  repeated .com.axlebolt.bolt.Property properties = 9;
+  string code = 10;
+  int64 untilDate = 11;
+}
+
+message ExternalLink {
+  string url = 2;
+  reserved 1;
+}
+
+message Item {
+  string id = 1;
+  string definitionId = 2;
+  string gpid = 3;
+  string itemText = 4;
+  int64 timestamp = 5;
+}
+
+message GetItemsRequest {
+  int32 from = 1;
+  int32 count = 2;
+}
+
+message GetItemsResponse {
+  repeated .com.axlebolt.bolt.Item items = 1;
+}
+
+message SendNewsRequest {
+  string newsFeedItemDefinitionId = 1;
+}
+
+message SendNewsResponse {
+}

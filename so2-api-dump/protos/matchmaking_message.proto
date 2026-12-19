@@ -1,0 +1,419 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "player_message.proto";
+import "friends_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum LobbyType {
+  PRIVATE = 0;
+  FRIENDS_ONLY = 1;
+  PUBLIC = 2;
+  INVISIBLE = 3;
+}
+
+enum LobbyPlayerType {
+  ANY = 0;
+  MEMBER = 1;
+  SPECTATOR = 2;
+}
+
+enum LobbyDistanceFilter {
+  CLOSE = 0;
+  DEFAULT = 1;
+  FAR = 2;
+  WORLDWIDE = 3;
+}
+
+message GameServerDetails {
+  string id = 1;
+  .com.axlebolt.bolt.GameServer gameServer = 2;
+  string map = 3;
+  int32 currentPlayers = 4;
+  int32 maxPlayers = 5;
+  int32 botPlayers = 6;
+  bool requirePassword = 7;
+  string version = 8;
+  bool successfulResponse = 9;
+  bool doNotRefresh = 10;
+}
+
+message Lobby {
+  string id = 1;
+  string ownerGpid = 2;
+  string name = 3;
+  .com.axlebolt.bolt.LobbyType lobbyType = 4;
+  bool joinable = 5;
+  int32 maxMembers = 6;
+  map<string, string> data = 7;
+  repeated .com.axlebolt.bolt.PlayerFriend members = 8;
+  repeated .com.axlebolt.bolt.PlayerFriend invites = 9;
+  .com.axlebolt.bolt.GameServer gameServer = 10;
+  .com.axlebolt.bolt.PhotonGame photonGame = 11;
+  int32 maxSpectators = 12;
+  repeated .com.axlebolt.bolt.PlayerFriend spectators = 13;
+  repeated .com.axlebolt.bolt.PlayerFriend spectatorInvites = 14;
+  int32 numberOfMembers = 15;
+  int32 numberOfSpectators = 16;
+  string token = 17;
+}
+
+message LobbyInvite {
+  string lobbyId = 1;
+  .com.axlebolt.bolt.PlayerFriend inviteSender = 2;
+  int64 date = 3;
+  .com.axlebolt.bolt.LobbyPlayerType playerType = 4;
+  string lobbyName = 5;
+}
+
+message RequestInternetServerListRequest {
+  string map = 1;
+  int32 freePlayerSlots = 2;
+  int32 maxPlayers = 3;
+  bool withPassword = 4;
+}
+
+message RequestInternetServerListResponse {
+  repeated .com.axlebolt.bolt.GameServer gameServers = 1;
+}
+
+message GetGameServerDetailsRequest {
+  string gameServerId = 1;
+}
+
+message GetGameServerDetailsResponse {
+  .com.axlebolt.bolt.GameServerDetails gameServerDetails = 1;
+}
+
+message GetGameServerPlayersRequest {
+  string gameServerId = 1;
+}
+
+message GetGameServerPlayersResponse {
+  repeated .com.axlebolt.bolt.Player players = 1;
+}
+
+message SearchLobbyRequest {
+  int32 amount = 1;
+  repeated .com.axlebolt.bolt.Filter filters = 2;
+  int32 version = 3;
+}
+
+message SearchLobbyResponse {
+  repeated .com.axlebolt.bolt.Lobby lobbies = 1;
+}
+
+message RequestLobbyListRequest {
+  .com.axlebolt.bolt.LobbyDistanceFilter distanceFilter = 1;
+  repeated .com.axlebolt.bolt.Filter filters = 2;
+}
+
+message RequestLobbyListResponse {
+  repeated .com.axlebolt.bolt.Lobby lobbies = 1;
+}
+
+message GetLobbyRequest {
+  string lobbyId = 1;
+}
+
+message GetLobbyResponse {
+  .com.axlebolt.bolt.Lobby lobby = 1;
+}
+
+message CreateLobbyWithSpectatorsRequest {
+  string name = 1;
+  .com.axlebolt.bolt.LobbyType lobbyType = 2;
+  int32 maxMembers = 3;
+  int32 maxSpectators = 4;
+  repeated string dataVisibleInSearch = 5;
+  .com.axlebolt.bolt.Dictionary data = 6;
+}
+
+message CreateLobbyWithSpectatorsResponse {
+  .com.axlebolt.bolt.Lobby lobby = 1;
+}
+
+message JoinLobbyRequest {
+  string lobbyId = 1;
+}
+
+message JoinLobbyResponse {
+  .com.axlebolt.bolt.Lobby lobby = 1;
+}
+
+message JoinLobbyAsRequest {
+  string lobbyId = 1;
+  .com.axlebolt.bolt.LobbyPlayerType playerType = 2;
+  string token = 3;
+}
+
+message JoinLobbyAsResponse {
+  .com.axlebolt.bolt.Lobby lobby = 1;
+}
+
+message ChangeLobbyPlayerTypeRequest {
+  .com.axlebolt.bolt.LobbyPlayerType playerType = 1;
+}
+
+message ChangeLobbyPlayerTypeResponse {
+}
+
+message ChangeLobbyOtherPlayerTypeRequest {
+  string gpid = 1;
+  .com.axlebolt.bolt.LobbyPlayerType playerType = 2;
+}
+
+message ChangeLobbyOtherPlayerTypeResponse {
+}
+
+message LeaveLobbyRequest {
+}
+
+message LeaveLobbyResponse {
+}
+
+message InvitePlayerToLobbyRequest {
+  string invitedGpid = 1;
+}
+
+message InvitePlayerToLobbyResponse {
+}
+
+message InvitePlayerToLobbyAsRequest {
+  string invitedGpid = 1;
+  .com.axlebolt.bolt.LobbyPlayerType playerType = 2;
+}
+
+message InvitePlayerToLobbyAsResponse {
+}
+
+message RevokePlayerInvitationToLobbyRequest {
+  string revokedGpid = 1;
+}
+
+message RevokePlayerInvitationToLobbyResponse {
+}
+
+message RefuseInvitationToLobbyRequest {
+  string lobbyId = 1;
+}
+
+message RefuseInvitationToLobbyResponse {
+}
+
+message KickPlayerFromLobbyRequest {
+  string kickedGpid = 1;
+}
+
+message KickPlayerFromLobbyResponse {
+}
+
+message GetInvitesToLobbyRequest {
+}
+
+message GetInvitesToLobbyResponse {
+  repeated .com.axlebolt.bolt.LobbyInvite lobbyInvites = 1;
+}
+
+message GetLobbyMembersRequest {
+  string lobbyId = 1;
+}
+
+message GetLobbyMembersResponse {
+  repeated .com.axlebolt.bolt.Player players = 1;
+}
+
+message SetLobbyOwnerRequest {
+  string gpid = 1;
+}
+
+message SetLobbyOwnerResponse {
+}
+
+message GetLobbyOwnerRequest {
+  string lobbyId = 1;
+}
+
+message GetLobbyOwnerResponse {
+  .com.axlebolt.bolt.Player owner = 1;
+}
+
+message SetLobbyNameRequest {
+  string name = 1;
+}
+
+message SetLobbyNameResponse {
+}
+
+message SetLobbyTypeRequest {
+  .com.axlebolt.bolt.LobbyType lobbyType = 1;
+}
+
+message SetLobbyTypeResponse {
+}
+
+message SetLobbyMaxMembersRequest {
+  int32 maxMembers = 1;
+}
+
+message SetLobbyMaxMembersResponse {
+}
+
+message SetLobbyMaxSpectatorsRequest {
+  int32 maxSpectators = 1;
+}
+
+message SetLobbyMaxSpectatorsResponse {
+}
+
+message SetLobbyJoinableRequest {
+  bool joinable = 1;
+}
+
+message SetLobbyJoinableResponse {
+}
+
+message SetLobbyDataRequest {
+  .com.axlebolt.bolt.Dictionary data = 1;
+}
+
+message SetLobbyDataResponse {
+}
+
+message DeleteLobbyDataRequest {
+  repeated string keys = 1;
+}
+
+message DeleteLobbyDataResponse {
+}
+
+message SendLobbyChatMsgRequest {
+  string message = 1;
+}
+
+message SendLobbyChatMsgResponse {
+}
+
+message SetLobbyGameServerRequest {
+  string gameServerId = 1;
+}
+
+message SetLobbyGameServerResponse {
+}
+
+message GetLobbyGameServerRequest {
+  string lobbyId = 1;
+}
+
+message GetLobbyGameServerResponse {
+  .com.axlebolt.bolt.GameServerDetails gameServerDetails = 1;
+}
+
+message SetLobbyPhotonGameRequest {
+  .com.axlebolt.bolt.PhotonGame photonGame = 1;
+}
+
+message SetLobbyPhotonGameResponse {
+}
+
+message GetLobbyPhotonGameRequest {
+  string lobbyId = 1;
+}
+
+message GetLobbyPhotonGameResponse {
+  .com.axlebolt.bolt.PhotonGame photonGame = 1;
+}
+
+message OnNewPlayerJoinedLobbyEvent {
+  .com.axlebolt.bolt.PlayerFriend newPlayer = 1;
+}
+
+message OnNewSpectatorJoinedLobbyEvent {
+  .com.axlebolt.bolt.PlayerFriend newSpectator = 1;
+}
+
+message OnLobbyPlayerTypeChangedEvent {
+  string gpid = 1;
+  .com.axlebolt.bolt.LobbyPlayerType playerType = 2;
+}
+
+message OnNewPlayerInvitedToLobbyEvent {
+  string inviteSenderGpid = 1;
+  .com.axlebolt.bolt.PlayerFriend newPlayer = 2;
+}
+
+message OnNewSpectatorInvitedToLobbyEvent {
+  string inviteSenderGpid = 1;
+  .com.axlebolt.bolt.PlayerFriend newSpectator = 2;
+}
+
+message OnReceivedInviteToLobbyEvent {
+  .com.axlebolt.bolt.LobbyInvite invite = 1;
+}
+
+message OnReceivedSpectatorInviteToLobbyEvent {
+  .com.axlebolt.bolt.LobbyInvite invite = 1;
+}
+
+message OnPlayerLeftLobbyEvent {
+  string leftGpid = 1;
+}
+
+message OnPlayerKickedFromLobbyEvent {
+  string kickInitiatorGpid = 1;
+  string kickedGpid = 2;
+}
+
+message OnRefuseInviteToLobbyEvent {
+  string inviteSenderGpid = 1;
+  string invitedGpid = 2;
+}
+
+message OnRevokeInviteToLobbyEvent {
+  string inviteSenderGpid = 1;
+  string invitedGpid = 2;
+}
+
+message OnLobbyOwnerChangedEvent {
+  string lobbyOwnerGpid = 1;
+}
+
+message OnLobbyNameChangedEvent {
+  string name = 1;
+}
+
+message OnLobbyTypeChangedEvent {
+  .com.axlebolt.bolt.LobbyType lobbyType = 1;
+}
+
+message OnLobbyMaxMembersChangedEvent {
+  int32 maxMembers = 1;
+}
+
+message OnLobbyMaxSpectatorsChangedEvent {
+  int32 maxSpectators = 1;
+}
+
+message OnLobbyJoinableChangedEvent {
+  bool joinable = 1;
+}
+
+message OnLobbyDataChangedEvent {
+  .com.axlebolt.bolt.Dictionary data = 1;
+}
+
+message OnLobbyGameServerChangedEvent {
+  .com.axlebolt.bolt.GameServer gameServer = 1;
+}
+
+message OnLobbyPhotonGameChangedEvent {
+  .com.axlebolt.bolt.PhotonGame photonGame = 1;
+}
+
+message OnLobbyChatMessageEvent {
+  string gpid = 1;
+  string message = 2;
+}

@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum RequestStatus {
+  PENDING = 0;
+  DONE = 1;
+}
+
+message Request {
+  string id = 1;
+  .com.axlebolt.bolt.RequestStatus status = 2;
+  string email = 3;
+  int64 created = 4;
+  int64 sent = 5;
+}
+
+message CreateRequestEncryptedResponse {
+}
+
+message CreateRequestEncryptedRequest {
+  string email = 1;
+}
+
+message GetRequestsEncryptedResponse {
+  repeated .com.axlebolt.bolt.Request requests = 1;
+}
+
+message GetRequestsEncryptedRequest {
+}
+
+message DeleteAccountRequest {
+  string email = 1;
+}
+
+message DeleteAccountResponse {
+  string email = 1;
+  int32 daysLeft = 2;
+}
+
+message RecoverAccountRequest {
+}
+
+message RecoverAccountResponse {
+}

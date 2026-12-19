@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "inventory_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message AchievementDefinition {
+  string id = 1;
+  string key = 2;
+  .com.axlebolt.bolt.LocalizedTitle title = 3;
+  string imageLocked = 4;
+  string imageUnlocked = 5;
+}
+
+message PlayerAchievement {
+  string id = 1;
+  string key = 2;
+  .com.axlebolt.bolt.LocalizedTitle title = 3;
+  string imageLocked = 4;
+  string imageUnlocked = 5;
+  int32 progressCurrent = 6;
+  int32 progressTarget = 7;
+  int64 unlockDate = 8;
+}
+
+message PlayerAchievements {
+  string gpid = 1;
+  repeated .com.axlebolt.bolt.PlayerAchievement playerAchievement = 2;
+}
+
+message GiveAchievements {
+  string gpid = 1;
+  repeated string achievementsIds = 2;
+}
+
+message AchievementUpdate {
+  string achievementId = 1;
+  int32 progress = 2;
+  int64 unlockDate = 3;
+  .com.axlebolt.bolt.GivenReward givenReward = 4;
+}
+
+message GetAchievementDefinitionsRequest {
+}
+
+message GetAchievementDefinitionsResponse {
+  repeated .com.axlebolt.bolt.AchievementDefinition achievements = 1;
+}
+
+message GetAchievementDefinitionRequest {
+  string achievementId = 1;
+}
+
+message GetAchievementDefinitionResponse {
+  .com.axlebolt.bolt.AchievementDefinition achievement = 1;
+}
+
+message GetCurrentPlayerAchievementsRequest {
+  bool showLocked = 1;
+}
+
+message GetCurrentPlayerAchievementsResponse {
+  repeated .com.axlebolt.bolt.PlayerAchievement achievements = 1;
+}
+
+message GetPlayerAchievementsRequest {
+  string gpid = 1;
+  bool showLocked = 2;
+}
+
+message GetPlayerAchievementsResponse {
+  repeated .com.axlebolt.bolt.PlayerAchievement playerAchievement = 1;
+}
+
+message GetPlayersAchievementsRequest {
+  repeated string gpids = 1;
+  bool showLocked = 2;
+}
+
+message GetPlayersAchievementsResponse {
+  repeated .com.axlebolt.bolt.PlayerAchievements playerAchievements = 1;
+}
+
+message GiveAchievementsRequest {
+  repeated .com.axlebolt.bolt.GiveAchievements giveAchievements = 1;
+}
+
+message GiveAchievementsResponse {
+}
+
+message OnAchievementsUpdatedEvent {
+  repeated .com.axlebolt.bolt.AchievementUpdate achievementUpdates = 1;
+}

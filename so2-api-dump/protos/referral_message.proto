@@ -1,0 +1,160 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "currency_message.proto";
+import "player_message.proto";
+import "common_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum ReferralCashbackPaymentStatus {
+  AWAITS_PAYMENT = 0;
+  PAID = 1;
+  PAYMENT_CANCELLED = 2;
+}
+
+enum ReferralState {
+  RECRUIT = 0;
+  COMMANDER = 1;
+}
+
+message GetRecruitsByOffsetRequest {
+  .com.axlebolt.bolt.ContinuationToken continuationToken = 1;
+  bool withCashbackPayments = 2;
+}
+
+message GetRecruitsByOffsetResponse {
+  repeated .com.axlebolt.bolt.ReferralRecruit recruits = 1;
+  string continuationToken = 2;
+}
+
+message GetRecruitByIdRequest {
+  string recruitGpid = 1;
+  bool withCashbackPayments = 2;
+}
+
+message GetRecruitByIdResponse {
+  .com.axlebolt.bolt.ReferralRecruit recruit = 1;
+}
+
+message ReferralRecruit {
+  .com.axlebolt.bolt.Player player = 1;
+  bool achievedThreshold = 2;
+  int64 subscribedToCommander = 3;
+  .com.axlebolt.bolt.ReferralRecruitStatistics statistics = 4;
+  repeated .com.axlebolt.bolt.ReferralCashbackPayment cashbackPayments = 5;
+}
+
+message ReferralRecruitStatistics {
+  int32 gameEventProgressPoints = 1;
+  bool completedOnTime = 2;
+}
+
+message ReferralCashbackPayment {
+  .com.axlebolt.bolt.ReferralCashbackPaymentStatus paymentStatus = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencyAmounts = 2;
+  int64 lastStatusUpdated = 3;
+}
+
+message ReferralCommanderStatistics {
+  int32 totalRecruits = 1;
+  int32 recruitsCompleted = 2;
+  int32 recruitsMadePayment = 3;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencyEarned = 4;
+}
+
+message GetReferralPlayerStateRequest {
+  bool withFullInfo = 1;
+}
+
+message GetReferralPlayerStateResponse {
+  oneof playerState {
+    .com.axlebolt.bolt.ReferralPlayerState referralPlayerState = 1;
+    .com.axlebolt.bolt.ReferralPlayerStateLite referralPlayerStateLite = 2;
+  }
+}
+
+message ReferralPlayerState {
+  .com.axlebolt.bolt.ReferralState state = 1;
+  oneof info {
+    .com.axlebolt.bolt.ReferralRecruitInfo recruitInfo = 2;
+    .com.axlebolt.bolt.ReferralCommanderInfo commanderInfo = 3;
+  }
+}
+
+message ReferralRecruitInfo {
+  optional string commanderGpid = 1;
+  optional int64 subscribedToCommander = 2;
+  .com.axlebolt.bolt.ReferralRecruitStatistics statistics = 3;
+  int64 startedReferralProgram = 4;
+}
+
+message ReferralCommanderInfo {
+  optional int64 startedAsCommander = 1;
+  int32 activeRecruits = 2;
+  .com.axlebolt.bolt.ReferralCommanderStatistics statistics = 3;
+}
+
+message ReferralPlayerStateLite {
+  .com.axlebolt.bolt.ReferralState state = 1;
+  optional .com.axlebolt.bolt.ReferralRecruitInfoLite recruitInfo = 2;
+}
+
+message ReferralRecruitInfoLite {
+  optional string commanderGpid = 1;
+  int64 startedReferralProgram = 2;
+}
+
+message FindReferralStateRequest {
+  string uid = 1;
+}
+
+message FindReferralStateResponse {
+  .com.axlebolt.bolt.Player player = 1;
+  .com.axlebolt.bolt.ReferralState state = 2;
+}
+
+message SubscribeToCommanderRequest {
+  string commanderUid = 1;
+}
+
+message SubscribeToCommanderResponse {
+  .com.axlebolt.bolt.Player player = 1;
+}
+
+message OnPlayerStateChangedEvent {
+  .com.axlebolt.bolt.ReferralPlayerState referralPlayerState = 1;
+}
+
+message GetReferralSystemSettingsRequest {
+}
+
+message GetReferralSystemSettingsResponse {
+  .com.axlebolt.bolt.ReferralSystemSettings settings = 1;
+  optional .com.axlebolt.bolt.ReferralCashbackSettings cashbackSettings = 2;
+}
+
+message ReferralSystemSettings {
+  string recruitGameEventId = 1;
+  string commanderGameEventId = 2;
+  optional int32 durationDays = 3;
+  optional int64 commanderSubscriptionTimeoutMs = 4;
+  bool enabled = 5;
+}
+
+message ReferralCashbackSettings {
+  .com.axlebolt.bolt.ReferralPaymentsSettings initialPaymentsSettings = 1;
+  optional .com.axlebolt.bolt.ReferralPaymentsSettings nextPaymentsSettings = 2;
+  int32 paymentAfterDays = 3;
+  repeated int32 currencies = 4;
+  int32 thresholdPoints = 5;
+}
+
+message ReferralPaymentsSettings {
+  optional int32 paymentsAmount = 1;
+  oneof value {
+    float percent = 2;
+    float amount = 3;
+  }
+}

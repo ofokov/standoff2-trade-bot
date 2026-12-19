@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "Bolt.Api.dll": "b84ed7efe98cabef71b9be18de73e95b36c59923a73fe15ebbda25e25f76c7fe",
+    "dump.cs": "fbc6a36c03da7199b8341d000a061e551baf9c7186a1ad7ef4e02bf0ba4f95bf"
+  },
+  "methods": 206,
+  "events": 91,
+  "services": 50,
+  "listeners": 23,
+  "limitations": [
+    "Encryption is unknown (null).",
+    "Method names are CLR names; wire names are not inferred.",
+    "OldMethodId is preserved separately; it is not the legacy xmm field.",
+    "Protobuf schemas and runtime code are not regenerated."
+  ]
+}

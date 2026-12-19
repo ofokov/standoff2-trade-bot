@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message ExecuteRequest {
+  map<string, bytes> payload = 1;
+}
+
+message ExecuteResponse {
+  .com.axlebolt.bolt.ValueMap values = 1;
+}
+
+message ValueMap {
+  map<string, string> items = 1;
+}

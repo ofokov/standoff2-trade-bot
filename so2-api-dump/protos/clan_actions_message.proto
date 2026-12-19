@@ -1,0 +1,288 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "clan_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+message CreateClanRequest {
+  string tag = 1;
+  string name = 2;
+  .com.axlebolt.bolt.ClanType clanType = 3;
+}
+
+message CreateClanResponse {
+  .com.axlebolt.bolt.Clan clan = 1;
+}
+
+message SetClanAvatarRequest {
+  bytes avatar = 1;
+}
+
+message SetClanAvatarResponse {
+  string avatarId = 1;
+}
+
+message ValidateClanTagRequest {
+  string tag = 1;
+}
+
+message ValidateClanTagResponse {
+}
+
+message ValidateClanNameRequest {
+  string name = 1;
+}
+
+message ValidateClanNameResponse {
+}
+
+message RenameClanRequest {
+  string tag = 1;
+  string name = 2;
+}
+
+message RenameClanResponse {
+}
+
+message ChangeClanTypeRequest {
+  .com.axlebolt.bolt.ClanType clanType = 1;
+}
+
+message ChangeClanTypeResponse {
+}
+
+message SetClanDescriptionRequest {
+  string description = 1;
+}
+
+message SetClanDescriptionResponse {
+}
+
+message IncreaseMaxMembersCountRequest {
+  int32 increaseValue = 1;
+}
+
+message IncreaseMaxMembersCountResponse {
+}
+
+message RequestToJoinClanRequest {
+  string clanId = 1;
+}
+
+message RequestToJoinClanResponse {
+}
+
+message InviteToClanRequest {
+  string gpid = 1;
+}
+
+message InviteToClanResponse {
+}
+
+message CancelJoinRequestRequest {
+  string requestId = 1;
+}
+
+message CancelJoinRequestResponse {
+}
+
+message CancelInviteRequestRequest {
+  string requestId = 1;
+}
+
+message CancelInviteRequestResponse {
+}
+
+message DeclineJoinRequestRequest {
+  string requestId = 1;
+}
+
+message DeclineJoinRequestResponse {
+}
+
+message DeclineInviteRequestRequest {
+  string requestId = 1;
+}
+
+message DeclineInviteRequestResponse {
+}
+
+message LeaveClanRequest {
+}
+
+message LeaveClanResponse {
+}
+
+message KickMemberRequest {
+  string memberId = 1;
+  string kickingReason = 2;
+}
+
+message KickMemberResponse {
+}
+
+message AssignRoleToMemberRequest {
+  string memberId = 1;
+  int32 roleId = 2;
+}
+
+message AssignRoleToMemberResponse {
+}
+
+message AssignLeaderRoleRequest {
+  string newLeaderMemberId = 1;
+  int32 roleId = 2;
+}
+
+message AssignLeaderRoleResponse {
+}
+
+message FindClanRequest {
+  string filter = 1;
+  int32 page = 2;
+  int32 size = 3;
+}
+
+message FindClanResponse {
+  repeated .com.axlebolt.bolt.Clan clan = 1;
+}
+
+message GetClanByTagRequest {
+  string tag = 1;
+}
+
+message GetClanByTagResponse {
+  .com.axlebolt.bolt.Clan clan = 1;
+}
+
+message GetRecommendedClansRequest {
+  int32 count = 1;
+}
+
+message GetRecommendedClansResponse {
+  repeated .com.axlebolt.bolt.Clan clan = 1;
+}
+
+message GetClanRequest {
+}
+
+message GetClanResponse {
+  .com.axlebolt.bolt.Clan clan = 1;
+}
+
+message GetClanByIdRequest {
+  string clanId = 1;
+}
+
+message GetClanByIdResponse {
+  .com.axlebolt.bolt.Clan clan = 1;
+}
+
+message GetRolesRequest {
+}
+
+message GetRolesResponse {
+  repeated .com.axlebolt.bolt.ClanMemberRole clanMemberRole = 1;
+}
+
+message GetClanSettingsRequest {
+}
+
+message GetClanSettingsResponse {
+  .com.axlebolt.bolt.ClanSettings clanSettings = 1;
+}
+
+message GetClanMembersRequest {
+}
+
+message GetClanMembersResponse {
+  repeated .com.axlebolt.bolt.ClanMember clanMembers = 1;
+}
+
+message GetClanMembersByIdRequest {
+  string clanId = 1;
+}
+
+message GetClanMembersByIdResponse {
+  repeated .com.axlebolt.bolt.ClanMember clanMembers = 1;
+}
+
+message GetPlayerJoinRequestsRequest {
+  int32 offset = 1;
+  int32 length = 2;
+}
+
+message GetPlayerJoinRequestsResponse {
+  repeated .com.axlebolt.bolt.ClanJoinRequest clanJoinRequests = 1;
+}
+
+message GetPlayerInviteRequestsRequest {
+  int32 offset = 1;
+  int32 length = 2;
+}
+
+message GetPlayerInviteRequestsResponse {
+  repeated .com.axlebolt.bolt.ClanInviteRequest clanInviteRequests = 1;
+}
+
+message GetClanJoinRequestsRequest {
+  int32 offset = 1;
+  int32 length = 2;
+}
+
+message GetClanJoinRequestsResponse {
+  repeated .com.axlebolt.bolt.ClanJoinRequest clanJoinRequests = 1;
+}
+
+message GetClanInviteRequestsRequest {
+  int32 offset = 1;
+  int32 length = 2;
+}
+
+message GetClanInviteRequestsResponse {
+  repeated .com.axlebolt.bolt.ClanInviteRequest clanInviteRequests = 1;
+}
+
+message GetPlayerClosedJoinRequestsCountRequest {
+}
+
+message GetPlayerClosedJoinRequestsCountResponse {
+  int32 count = 1;
+}
+
+message GetPlayerInviteRequestsCountRequest {
+}
+
+message GetPlayerInviteRequestsCountResponse {
+  int32 count = 1;
+}
+
+message GetClanJoinRequestsCountRequest {
+}
+
+message GetClanJoinRequestsCountResponse {
+  int32 count = 1;
+}
+
+message GetClanClosedInviteRequestsCountRequest {
+}
+
+message GetClanClosedInviteRequestsCountResponse {
+  int32 count = 1;
+}
+
+message DeleteClosedJoinRequestRequest {
+  string requestId = 1;
+}
+
+message DeleteClosedJoinRequestResponse {
+}
+
+message DeleteClosedInviteRequestRequest {
+  string requestId = 1;
+}
+
+message DeleteClosedInviteRequestResponse {
+}

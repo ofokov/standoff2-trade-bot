@@ -1,0 +1,120 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt.matches;
+
+import "common_message.proto";
+import "player_stats_message.proto";
+import "clan_stats_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum MatchState {
+  FINISHED = 0;
+  CANCELED = 1;
+  ANNULLED = 2;
+}
+
+enum MatchType {
+  REGULAR = 0;
+  CLAN_BATTLE = 1;
+}
+
+message MatchPlayerReward {
+  repeated .com.axlebolt.bolt.stats.PlayerStat stats = 1;
+}
+
+message MatchClanReward {
+  .com.axlebolt.bolt.stats.ClanStats stats = 1;
+}
+
+message MatchPlayer {
+  string gpid = 1;
+  string uid = 2;
+  string name = 3;
+  string avatarId = 4;
+  repeated .com.axlebolt.bolt.Property properties = 5;
+  .com.axlebolt.bolt.matches.MatchPlayerReward reward = 6;
+  bool deleted = 7;
+}
+
+message MatchClan {
+  string clanId = 1;
+  string clanName = 2;
+  string clanTag = 3;
+  string avatarId = 4;
+  repeated .com.axlebolt.bolt.matches.MatchPlayer players = 5;
+  repeated .com.axlebolt.bolt.Property properties = 6;
+  .com.axlebolt.bolt.matches.MatchClanReward reward = 7;
+}
+
+message FinishedMatch {
+  string matchId = 1;
+  .com.axlebolt.bolt.matches.MatchType matchType = 2;
+  string creatorGpid = 3;
+  string region = 4;
+  string version = 5;
+  int64 startDate = 6;
+  int64 finishDate = 7;
+  string seasonId = 8;
+  .com.axlebolt.bolt.matches.MatchState state = 9;
+  repeated .com.axlebolt.bolt.Property properties = 10;
+  repeated .com.axlebolt.bolt.matches.MatchPlayer players = 11;
+  repeated .com.axlebolt.bolt.matches.MatchClan clans = 12;
+}
+
+message GetMatchRequest {
+  string matchId = 1;
+}
+
+message GetMatchResponse {
+  .com.axlebolt.bolt.matches.FinishedMatch match = 1;
+}
+
+message GetCurrentPlayerLastMatchRequest {
+}
+
+message GetCurrentPlayerLastMatchResponse {
+  .com.axlebolt.bolt.matches.FinishedMatch playerMatch = 1;
+  .com.axlebolt.bolt.matches.FinishedMatch clanMatch = 2;
+}
+
+message GetPlayerLastMatchRequest {
+  string gpid = 1;
+}
+
+message GetPlayerLastMatchResponse {
+  .com.axlebolt.bolt.matches.FinishedMatch match = 1;
+}
+
+message GetPlayerMatchesRequest {
+  string gpid = 1;
+  .com.axlebolt.bolt.Offset offset = 2;
+  repeated .com.axlebolt.bolt.Property filterProperties = 3;
+}
+
+message GetPlayerMatchesResponse {
+  repeated .com.axlebolt.bolt.matches.FinishedMatch matches = 1;
+}
+
+message GetClanMatchesRequest {
+  string clanId = 1;
+  .com.axlebolt.bolt.Offset offset = 2;
+  repeated .com.axlebolt.bolt.Property filterProperties = 3;
+}
+
+message GetClanMatchesResponse {
+  repeated .com.axlebolt.bolt.matches.FinishedMatch matches = 1;
+}
+
+message FinishMatchRequest {
+  .com.axlebolt.bolt.matches.FinishedMatch match = 1;
+  string idempotencyKey = 2;
+}
+
+message FinishMatchResponse {
+  string matchId = 1;
+}
+
+message OnMatchFinishedEvent {
+  .com.axlebolt.bolt.matches.FinishedMatch match = 1;
+}

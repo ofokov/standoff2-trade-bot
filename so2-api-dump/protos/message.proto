@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt.matchmaking;
+
+option java_package = "com.axlebolt.bolt.matchmaking.api.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Matchmaking.Protobuf";
+
+enum MatchmakingFailCause {
+  Unknown = 0;
+  GroupWaitTimeout = 1;
+  GroupMemberDisconnected = 2;
+  GroupMemberNotConfirmed = 3;
+  GroupMemberIsNotOneClan = 4;
+  GroupMembersMmrDifferenceTooBig = 5;
+}
+
+message HandshakeMessage {
+  string ticket = 1;
+}
+
+message HandshakeResponse {
+}
+
+message MatchmakingRequest {
+  string gameMode = 1;
+  repeated string region = 2;
+  .com.axlebolt.bolt.matchmaking.Filter filter = 3;
+  string groupId = 4;
+  int32 groupSize = 5;
+}
+
+message Filter {
+  repeated string conditions = 1;
+}
+
+message OnMatchmakingFailEvent {
+  .com.axlebolt.bolt.matchmaking.MatchmakingFailCause cause = 1;
+  string message = 2;
+  .com.axlebolt.bolt.matchmaking.Group group = 3;
+}
+
+message OnPlayersConfirmedEvent {
+  .com.axlebolt.bolt.matchmaking.MatchGroup matchGroup = 1;
+  repeated .com.axlebolt.bolt.matchmaking.Player newConfirmedPlayers = 2;
+}
+
+message OnMatchmakingProgressEvent {
+  int32 taskId = 1;
+  .com.axlebolt.bolt.matchmaking.MatchGroup matchGroup = 2;
+}
+
+message OnMatchmakingDoneEvent {
+  string id = 1;
+  .com.axlebolt.bolt.matchmaking.MatchGroup matchGroup = 2;
+}
+
+message MatchGroup {
+  repeated .com.axlebolt.bolt.matchmaking.TeamGroup teams = 1;
+  string filterCondition = 2;
+  string region = 3;
+}
+
+message TeamGroup {
+  repeated .com.axlebolt.bolt.matchmaking.Group groups = 1;
+}
+
+message Group {
+  repeated .com.axlebolt.bolt.matchmaking.Player players = 1;
+}
+
+message Player {
+  string id = 1;
+  string name = 2;
+  bool online = 3;
+  bool confirmed = 4;
+  string clanId = 5;
+}

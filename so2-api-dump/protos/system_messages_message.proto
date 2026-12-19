@@ -1,0 +1,285 @@
+syntax = "proto3";
+
+package com.axlebolt.bolt;
+
+import "common_message.proto";
+import "player_stats_message.proto";
+import "clan_stats_message.proto";
+import "matches_message.proto";
+import "player_message.proto";
+import "inventory_message.proto";
+import "currency_message.proto";
+import "marketplace_message.proto";
+option java_package = "com.axlebolt.bolt.protobuf";
+option csharp_namespace = "Axlebolt.Bolt.Protobuf";
+
+enum SystemMessageType {
+  MATCHES_CANCELED = 0;
+  REPORTED_PLAYERS_BANNED = 1;
+  FRIENDSHIP_REQUEST_ACCEPTED = 2;
+  CLAN_MEMBERSHIP_ACCEPTED = 3;
+  CLAN_MEMBERSHIP_ENDED = 4;
+  ACHIEVEMENT_UNLOCKED = 5;
+  GIFT_RECEIVED = 6;
+  SEASON_FINISHED = 7;
+  AVATAR_REJECTED = 8;
+  GLOBAL_BAN_RECEIVED = 9;
+  MARKETPLACE_TRANSACTION_REVERTED = 10;
+  DEVELOPER_MESSAGE = 11;
+  MARKETPLACE_BAN_RECEIVED = 12;
+  CHAT_BAN_RECEIVED = 13;
+  INAPP_SUCCEED = 14;
+  NEW_DEVICE_LOGINED = 15;
+  MATCHES_RESTORED = 16;
+  RECRUIT_SUBSCRIBED = 17;
+  COMMANDER_CASHBACK_RECEIVED = 18;
+  REWARD_PROCESSED = 19;
+  STORE_GIFT_RECEIVED = 20;
+  BANS_RECEIVED = 21;
+}
+
+enum RewardSource {
+  SOURCE_UNSPECIFIED = 0;
+  SOURCE_TWITCH = 1;
+}
+
+message SMAchievementUnlocked {
+  string key = 1;
+  string imageUnlocked = 2;
+  .com.axlebolt.bolt.LocalizedTitle title = 3;
+}
+
+message SMAvatarRejected {
+}
+
+message SMClanMembershipAccepted {
+  string tag = 1;
+  string name = 2;
+  string avatarId = 3;
+  bool clanAlreadyDeleted = 4;
+}
+
+message SMClanMembershipEnded {
+  string tag = 1;
+  string name = 2;
+  string avatarId = 3;
+  bool clanAlreadyDeleted = 4;
+}
+
+message SMDevelopersMessageReceived {
+  string message = 1;
+  map<string, string> properties = 2;
+}
+
+message SMFriendshipRequestAccepted {
+  string playerId = 1;
+  string uid = 2;
+  string name = 3;
+  string avatarId = 4;
+  bool playerAlreadyDeleted = 5;
+}
+
+message SMGiftReceived {
+  repeated .com.axlebolt.bolt.PlayerInventoryItem playerInventoryItem = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencyAmount = 2;
+}
+
+message SMMarketplaceTransactionReverted {
+  .com.axlebolt.bolt.MarketRequestType requestType = 1;
+  int32 itemDefinitionId = 2;
+  map<string, .com.axlebolt.bolt.ItemModificationValue> modifications = 3;
+  int32 quantity = 4;
+  float price = 5;
+  int64 closeDate = 6;
+}
+
+message SMMatchesCanceled {
+  repeated .com.axlebolt.bolt.matches.FinishedMatch matches = 1;
+}
+
+message SMMatchesRestored {
+  repeated .com.axlebolt.bolt.matches.FinishedMatch matches = 1;
+}
+
+message SMGlobalBanReceived {
+  int32 code = 1;
+  string message = 2;
+  int64 until = 3;
+}
+
+message SMMarketplaceBanReceived {
+  int32 code = 1;
+  string message = 2;
+  int64 until = 3;
+}
+
+message SMChatBanReceived {
+  int32 code = 1;
+  string message = 2;
+  int64 until = 3;
+}
+
+message SMReportedPlayersBanned {
+  int32 count = 1;
+}
+
+message SMSeasonFinished {
+  string seasonId = 1;
+  repeated .com.axlebolt.bolt.PlayerInventoryItem items = 2;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 3;
+  repeated .com.axlebolt.bolt.stats.PlayerStat playerStats = 4;
+  repeated .com.axlebolt.bolt.stats.ClanStat clanStats = 5;
+  repeated .com.axlebolt.bolt.stats.ClanMemberStat clanMemberStats = 6;
+}
+
+message SMInAppSucceed {
+  repeated string productId = 1;
+}
+
+message SMNewDeviceLogined {
+  string deviceModel = 1;
+  string country = 2;
+  string ip = 3;
+}
+
+message SMRecruitsSubscribed {
+  message SubscribedRecruitPlayer {
+    string gpid = 1;
+    string uid = 2;
+    string name = 3;
+    bool playerAlreadyDeleted = 4;
+  }
+  repeated .com.axlebolt.bolt.SMRecruitsSubscribed.SubscribedRecruitPlayer recruitPlayers = 1;
+}
+
+message SMCommanderCashbackReceived {
+  message RecruitCashbackPlayer {
+    string recruitGpid = 1;
+    string recruitUid = 2;
+    string recruitName = 3;
+    bool recruitPlayerAlreadyDeleted = 4;
+    repeated .com.axlebolt.bolt.CurrencyAmount currencyAmounts = 5;
+  }
+  repeated .com.axlebolt.bolt.SMCommanderCashbackReceived.RecruitCashbackPlayer recruitCashbackPlayers = 1;
+}
+
+message GivenItemsHistory {
+  repeated .com.axlebolt.bolt.PlayerInventoryItemHistory items = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 2;
+  repeated .com.axlebolt.bolt.StatAmount stats = 4;
+}
+
+message ConsumedItemsHistory {
+  repeated .com.axlebolt.bolt.PlayerInventoryItemHistory items = 1;
+  repeated .com.axlebolt.bolt.CurrencyAmount currencies = 2;
+}
+
+message SMRewardProcessed {
+  .com.axlebolt.bolt.RewardSource source = 1;
+  .com.axlebolt.bolt.GivenItemsHistory given = 2;
+  .com.axlebolt.bolt.ConsumedItemsHistory consumed = 3;
+  map<string, string> context = 4;
+}
+
+message SMStoreGiftReceived {
+  string giverGpid = 1;
+  string giverUid = 2;
+  string giverName = 3;
+  repeated string productIds = 4;
+  map<string, string> context = 5;
+}
+
+message SMBansReceived {
+  repeated .com.axlebolt.bolt.BanReceived bans = 1;
+}
+
+message BanReceived {
+  int32 code = 1;
+  .com.axlebolt.bolt.BanScope banScope = 2;
+  string message = 3;
+  int64 until = 4;
+}
+
+message SystemMessagePreview {
+  string messageId = 1;
+  .com.axlebolt.bolt.SystemMessageType type = 2;
+  bool isRead = 3;
+  int64 created = 4;
+  int64 deleteAt = 5;
+  int64 updated = 6;
+}
+
+message SystemMessageDetails {
+  string messageId = 1;
+  .com.axlebolt.bolt.SystemMessageType type = 2;
+  int64 created = 3;
+  int64 deleteAt = 4;
+  int64 updated = 25;
+  .com.axlebolt.bolt.SMAchievementUnlocked achievementUnlocked = 5;
+  .com.axlebolt.bolt.SMAvatarRejected avatarRejected = 6;
+  .com.axlebolt.bolt.SMClanMembershipAccepted clanMembershipAccepted = 7;
+  .com.axlebolt.bolt.SMClanMembershipEnded clanMembershipEnded = 8;
+  .com.axlebolt.bolt.SMDevelopersMessageReceived developersMessageReceived = 9;
+  .com.axlebolt.bolt.SMFriendshipRequestAccepted friendshipRequestAccepted = 10;
+  .com.axlebolt.bolt.SMGiftReceived giftReceived = 11;
+  .com.axlebolt.bolt.SMMarketplaceTransactionReverted marketplaceTransactionReverted = 12;
+  .com.axlebolt.bolt.SMMatchesCanceled matchesCanceled = 13;
+  .com.axlebolt.bolt.SMGlobalBanReceived globalBanReceived = 14;
+  .com.axlebolt.bolt.SMReportedPlayersBanned reportedPlayersBanned = 15;
+  .com.axlebolt.bolt.SMSeasonFinished seasonFinished = 16;
+  .com.axlebolt.bolt.SMMarketplaceBanReceived marketplaceBanReceived = 17;
+  .com.axlebolt.bolt.SMChatBanReceived chatBanReceived = 18;
+  .com.axlebolt.bolt.SMMatchesRestored matchesRestored = 19;
+  .com.axlebolt.bolt.SMInAppSucceed inAppSucceed = 20;
+  .com.axlebolt.bolt.SMNewDeviceLogined newDeviceLogined = 21;
+  .com.axlebolt.bolt.SMRecruitsSubscribed recruitsSubscribed = 22;
+  .com.axlebolt.bolt.SMCommanderCashbackReceived commanderCashbackReceived = 23;
+  .com.axlebolt.bolt.SMRewardProcessed rewardProcessed = 24;
+  .com.axlebolt.bolt.SMStoreGiftReceived storeGiftReceived = 26;
+  .com.axlebolt.bolt.SMBansReceived bansReceived = 27;
+}
+
+message GetSystemMessagesRequest {
+  .com.axlebolt.bolt.ContinuationToken continuationToken = 1;
+  bool unreadOnly = 2;
+}
+
+message GetSystemMessagesResponse {
+  repeated .com.axlebolt.bolt.SystemMessagePreview messages = 1;
+  string continuationToken = 2;
+}
+
+message GetSystemMessageDetailsRequest {
+  string messageId = 1;
+}
+
+message GetSystemMessageDetailsResponse {
+  .com.axlebolt.bolt.SystemMessageDetails message = 1;
+}
+
+message ReadSystemMessagesRequest {
+  repeated string messageIds = 1;
+  bool readAll = 2;
+}
+
+message ReadSystemMessagesResponse {
+}
+
+message DeleteSystemMessagesRequest {
+  repeated string messageIds = 1;
+  bool deleteAll = 2;
+}
+
+message DeleteSystemMessagesResponse {
+}
+
+message CountUnreadSystemMessagesRequest {
+}
+
+message CountUnreadSystemMessagesResponse {
+  int32 count = 1;
+}
+
+message OnSystemMessageReceivedEvent {
+  .com.axlebolt.bolt.SystemMessageDetails message = 1;
+}
